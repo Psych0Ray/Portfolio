@@ -1430,6 +1430,8 @@ Last updated: 2026-12-05
     - **Verified** with a Playwright sweep (wheel scrolling at 1440, scrolling at 390, all eight pages) that samples each element's opacity x scale every frame and flags any on-screen drop: it flags 12+ snaps on the old Green Lane script and none anywhere now; nothing left hidden, no console errors.
     - **The auto:** `tools/green_lane_art.py` draws the deck's own auto (`AUTO_DECK`, its colours: green #1E7A3C, yellow #F2C230), mirrored to face the way it drives, at 2.5x. `AUTO_STOP` in `green-lane-art.js` went 26 → 40 so it stops short of the college pin.
 
+148. **ICCC: no more "the old dashboard had no map" (2026-12-05).** The user: the old dashboard did have a map; the new one made it better, but say neither, just remove the claim. Removed from the full case study the "There is no map" problem row (operators memorising device IDs and IP lists) and ", and with no map" from the old-dashboard line. Never claim the Amnex dashboard lacked a map.
+
 ## In progress / not yet confirmed
 
 - **Item 147 (reveals + the deck's auto) needs the user's eye on the live site**, especially whether the other pages now feel like Green Lane.
