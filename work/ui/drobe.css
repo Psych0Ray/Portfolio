@@ -10,7 +10,10 @@
 
 /* as wide as fits the slide and its controls on one screen under the nav (about 230px of chrome) */
 .ss{max-width:min(1400px,max(600px,calc((100svh - 230px) * 16 / 9 + var(--pad) * 2)));margin:0 auto;
-  padding:clamp(40px,5vw,72px) var(--pad) clamp(96px,9vw,140px)}
+  padding:clamp(108px,9vw,128px) var(--pad) clamp(72px,7vw,104px)}   /* the top clears the floating nav */
+/* the title, details and where next sit under the slideshow, on its width */
+.ss-after{max-width:1400px;margin:0 auto;padding-top:0}
+.ss-after .t-end{margin-top:0}
 
 /* the slides sit on top of each other; only the current one shows. A hairline and a soft
    purple shadow give the white slide its edge on the white ground */
@@ -39,7 +42,7 @@
 .ss-btn:disabled{opacity:.35;cursor:default}
 
 @media (max-width:900px){
-  .ss{padding-top:28px}
+  .ss{padding-top:96px}
   .ss-view{border-radius:10px}
   .ss-btn{width:46px;height:46px}
 }

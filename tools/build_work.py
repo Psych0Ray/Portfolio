@@ -441,10 +441,14 @@ def full_page(p, nxt):
         # A written case study wears its deck the whole way down, like its trailer: the
         # project's own cover edge to edge, then the index and the story on the deck's ground.
         # No site title block; the cover is the title.
+        end = (f'<nav class="t-end fend" aria-label="Where next">\n  '
+               + deck_link('t-next', f'{p["slug"]}.html', f'Back to {p["short"]}', ARROW_L, 'Back') + '\n  '
+               + deck_link('t-next', f'{nxt["slug"]}.html', f'Next: {nxt["short"]}', ARROW_R, 'Next') + '\n</nav>\n')
         out += (f'\n<div class="deck fcs p-{p["slug"]}">\n'
                 f'<h1 class="sr-only">{p["short"]}, the full case study</h1>\n'
                 f'<figure class="t-cover">{img(p["slug"], shots(p["slug"])[0], p["cover_alt"], eager=True)}</figure>\n'
-                f'<div class="fwrap">{nav}{body}\n</div>\n</div>\n')
+                f'<div class="fwrap">{nav}{body}\n</div>\n{end}</div>\n')
+        return out + FOOT.replace('<!--UI-->', '<script src="full.js"></script>' if nav else '')
     else:
         out += f'''
 <header class="fhead">
@@ -474,6 +478,26 @@ def full_page(p, nxt):
     return out + FOOT.replace('<!--UI-->', '<script src="full.js"></script>' if nav else '')
 
 
+ARROW_R = 'M3.5 12h16M13 5l7 7-7 7'
+ARROW_L = 'M20.5 12h-16M11 5l-7 7 7 7'
+ARROW_OUT = 'M6 18 18 6M8 6h10v10'
+
+
+def deck_head(title, meta):
+    """The title and the detail boxes, in the deck's own type, under the cover (work.css, DECK HEAD)."""
+    rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in meta)
+    return f'<header class="t-head">\n  <h1>{title}</h1>\n  <dl class="t-meta">{rows}</dl>\n</header>'
+
+
+def deck_link(cls, href, title, arrow, cursor, sub='', new_tab=False):
+    """One of the cards that close a project page, in the deck's own colours (work.css, DECK END)."""
+    tgt = ' target="_blank" rel="noopener"' if new_tab else ''
+    p = f'<p>{sub}</p>' if sub else ''
+    return (f'<a class="{cls}" href="{href}"{tgt} data-cursor="{cursor}" data-reveal>'
+            f'<div><h2>{title}</h2>{p}</div>'
+            f'<span class="t-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{arrow}"/></svg></span></a>')
+
+
 def page(p, nxt):
     names = shots(p['slug'])
     full = has_full(p['slug'])
@@ -482,12 +506,9 @@ def page(p, nxt):
     # When the case study lives on the site, Behance drops to a secondary line under it.
     alt = ''
     if full and not p.get('hide_behance'):
-        alt = ('\n  <a class="bhalt" href="%s" target="_blank" rel="noopener" data-cursor="Behance" data-reveal>'
-               '\n    <span>%s</span>'
-               '\n    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>'
-               '\n  </a>' % (p['behance'] or BEHANCE,
-                             'Also on Behance' if not on_profile else 'More work on Behance'))
-    meta = ''.join(f'<div><b>{k}</b><span>{v}</span></div>' for k, v in p['meta'])
+        alt = ('\n  <a class="t-alt" href="%s" target="_blank" rel="noopener" data-cursor="Behance" data-reveal>'
+               '<span>%s</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg></a>'
+               % (p['behance'] or BEHANCE, 'Also on Behance' if not on_profile else 'More work on Behance', ARROW_OUT))
     # the project's own type and its own stylesheet, only on its own page
     extra = ''
     for url in p.get('fonts', []):
@@ -496,17 +517,11 @@ def page(p, nxt):
     out = HEAD.format(title=p['short'], desc=html.escape(summary(p['about'])), extra=extra)
     lede = ('The research, the method and the full design, on one page.' if written(p['slug']) else
             'The research, the models and every slide of the case study, on one page.')
-    tgt = '' if full else ' target="_blank" rel="noopener"'
-    arrow = 'M3.5 12h16M13 5l7 7-7 7' if full else 'M6 18 18 6M8 6h10v10'
     msg = (lede if full else 'The full case study, with every step of the process.' if not on_profile
            else 'The full case study is on its way. The rest of the work is already there.')
-    bar = (f'<a class="bh" href="{link}"{tgt} data-cursor="{"Read" if full else "Behance"}" data-reveal>\n'
-           f'    <div>\n'
-           f'      <h2>{"VIEW FULL CASE STUDY" if full else "VIEW ON BEHANCE"}</h2>\n'
-           f'      <p>{msg}</p>\n'
-           f'    </div>\n'
-           f'    <span class="rbtn" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{arrow}"/></svg></span>\n'
-           f'  </a>')
+    bar = deck_link('t-bh', link, 'View full case study' if full else 'View on Behance',
+                    ARROW_R if full else ARROW_OUT, 'Read' if full else 'Behance', msg, new_tab=not full)
+    nxt_card = deck_link('t-next', f'{nxt["slug"]}.html', f'Next: {nxt["short"]}', ARROW_R, 'Next')
     story = trailer(p)
     # Where the solution starts ({{fullcase}}), a small link in the deck's own style says this
     # page is the short version; the site's big bar stays at the end.
@@ -514,25 +529,20 @@ def page(p, nxt):
               f'<a href="{link}" data-cursor="Read">Full case study<svg viewBox="0 0 24 24" aria-hidden="true">'
               f'<path d="M3.5 12h16M13 5l7 7-7 7"/></svg></a></p>')
     story = story.replace('{{fullcase}}', teaser if full else '')
+    # The whole page wears the deck: the cover first, then the title and details, the story,
+    # and the cards that close it, all in the project's own colours and type.
     out += f'''
-<header class="chead">
-  <h1>{p['title']}</h1>
-  <div class="meta">{meta}</div>
-</header>
-
 <div class="deck p-{p['slug']}">
 <figure class="t-cover">{img(p['slug'], names[0], p['cover_alt'], eager=True)}</figure>
 <div class="t-body">
+{deck_head(p['short'], p['meta'])}
 {story}
-</div>
-</div>
-<section class="sec end">
+<nav class="t-end" aria-label="Where next">
   {bar}{alt}
-  <a class="next card" href="{nxt['slug']}.html" data-reveal data-cursor="Next">
-    <div><h2>Next: {nxt['short']}</h2></div>
-    <span class="rbtn" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h16M13 5l7 7-7 7"/></svg></span>
-  </a>
-</section>
+  {nxt_card}
+</nav>
+</div>
+</div>
 '''
     libs = ''.join(f'<script src="{src}"></script>\n' for src in p.get('libs', []))
     if os.path.exists(os.path.join(ROOT, 'work', 'ui', p['slug'] + '.js')):
@@ -545,7 +555,6 @@ def page(p, nxt):
 def slides_page(d, nxt):
     """The deck as a slideshow: one slide at a time, arrows, keys and swipe (work/ui/drobe.js)."""
     n = len(d['slides'])
-    meta = ''.join(f'<div><b>{k}</b><span>{v}</span></div>' for k, v in d['meta'])
     out = HEAD.format(title=d['short'], desc=html.escape(summary(d['about'])),
                       extra=f'\n<link rel="stylesheet" href="ui/{d["slug"]}.css">')
     figs = []
@@ -569,12 +578,9 @@ def slides_page(d, nxt):
     slides = '\n'.join(figs)
     arrow_l = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12h-16M11 5l-7 7 7 7"/></svg>'
     arrow_r = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h16M13 5l7 7-7 7"/></svg>'
+    # As on the other project pages: the deck first (here the slideshow is the cover), then the
+    # title and details, then where next, all in the deck's own colours.
     out += f'''
-<header class="chead">
-  <h1>{d['title']}</h1>
-  <div class="meta">{meta}</div>
-</header>
-
 <div class="deck p-{d['slug']}">
   <section class="ss" aria-roledescription="carousel" aria-label="DROBE case study, {n} slides">
     <div class="ss-view" data-cursor="Swipe">
@@ -587,13 +593,13 @@ def slides_page(d, nxt):
       <button type="button" class="ss-btn" data-dir="1" aria-label="Next slide">{arrow_r}</button>
     </div>
   </section>
+  <div class="t-body ss-after">
+{deck_head(d['title'], d['meta'])}
+<nav class="t-end" aria-label="Where next">
+  {deck_link('t-next', f"{nxt['slug']}.html", f"Next: {nxt['short']}", ARROW_R, 'Next')}
+</nav>
+  </div>
 </div>
-<section class="sec end">
-  <a class="next card" href="{nxt['slug']}.html" data-reveal data-cursor="Next">
-    <div><h2>Next: {nxt['short']}</h2></div>
-    <span class="rbtn" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h16M13 5l7 7-7 7"/></svg></span>
-  </a>
-</section>
 '''
     return out + FOOT.replace('<!--UI-->', f'<script src="ui/{d["slug"]}.js"></script>')
 

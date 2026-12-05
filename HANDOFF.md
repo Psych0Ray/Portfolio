@@ -1388,6 +1388,13 @@ Last updated: 2026-10-16
 
 140. **ULS is the "Urban Labour Service", not "System" (2026-11-27).** User correction. Fixed in `index.html` (card desc), `tools/build_work.py` (about) and `tools/full/uls.html`, pages rebuilt; older notes in this file that say "Urban Labour System" are wrong on the name. **Resume not changed yet:** the site's `Rutujeet-Nayak-Resume.pdf` and `D:\Submissions\CV\Resume 2026 Rutujeet Nayak.pdf` still say "Urban Labour System", while the Figma resume frame `2551:38` now says "United Labour Services" (edited by the user after the last export). Waiting on the user for which name the resume should use.
 
+141. **Project pages are deck-styled top to bottom; cover first (2026-12-05).** User showed the site-styled title + ink meta boxes and the black "VIEW FULL CASE STUDY" / "NEXT" bars and asked for them to match each page's own style, with the thumbnail first. **This reverses the 2026-09-24 "site chrome stays site-styled" rule** (memory updated).
+    - **Order on every trailer:** `.deck` starts the page (margin-top now 0, the cover runs up under the floating nav like the full pages) → cover → `header.t-head` (h1 = the project's `short` name in `--d-head`; `dl.t-meta` details in hairline cells, labels in `--d-accent`) → the story → `nav.t-end` (`a.t-bh` "View full case study": `--d-fg` fill, accent on hover; `a.t-alt` "Also on Behance" as a quiet line; `a.t-next` "Next: …": outlined `--d-card` card). Built by `deck_head()` / `deck_link()` in `tools/build_work.py`; styles in `work/work.css` under DECK HEAD / DECK END, all from the deck tokens, so each project paints them itself.
+    - **Full pages:** the "Back to …" and "Next: …" cards are now `t-next` cards inside the deck (`nav.t-end.fend`) instead of the site's `.sec.end`.
+    - **DROBE:** slideshow first (top padding clears the nav), then `t-head` (3 details; `.t-meta:has(...)` fills the row) and a `t-next` card, in `.ss-after`.
+    - Old `.chead/.meta/.bh/.bhalt/.next` rules are still in work.css for the unused image-only full page; nothing else uses them.
+    - Checked all 9 project pages at 1440 and 390: order cover→head→story→end, no overflow, no console errors.
+
 ## In progress / not yet confirmed
 
 - **Items 91-102 are LIVE (item 103).** Anything the user flags on the live site from here is a normal new round.

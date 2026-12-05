@@ -3,12 +3,13 @@
    works, what changed, and last the project's video), then the full case study and the next
    project.
 
-   The site's own elements (nav, title, detail boxes, cover, the end links, footer) keep the
-   site's look. Only the trailer, div.deck.p-<slug>, wears its deck's colours and type, and it
-   does so through one shared layout (THE TRAILER, below): every project uses the same grid,
-   type scale and spacing, and work/ui/<slug>.css only paints it.
-   The full case-study pages (*-full.html) stay on the site's look, except one written out as a
-   page (WRITTEN CASE STUDY, below), whose framed body is a .deck too. */
+   Since 2026-12-05 the whole project page wears its deck (div.deck.p-<slug>): the cover first,
+   then the title and details (DECK HEAD), the story, and the cards that close it (DECK END),
+   all in the project's own colours and type. Only the nav and the footer keep the site's look.
+   Every project uses the same grid, type scale and spacing (THE TRAILER, below), and
+   work/ui/<slug>.css only paints it. The full case-study pages (*-full.html) do the same.
+   .chead/.meta/.bh/.next below are the old site-styled versions, still used by nothing but
+   kept for a full page built from images instead of a written page. */
 
 .chead{padding:128px 40px 40px}
 .chead h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,7.4vw,104px);letter-spacing:-.05em;line-height:.86;text-transform:uppercase}
@@ -45,7 +46,7 @@
      --d-lw --d-bw --d-htrack         the lead's weight, bold in body text, display tracking
      --d-r --d-sr --d-shadow          card radius, screenshot radius, screenshot edge and shadow */
 .deck{--gut:12px;--row:88px;--sec:clamp(136px,13vw,192px);--pad:40px;
-  background:var(--d-bg);color:var(--d-fg);font-family:var(--d-font);margin-top:72px;
+  background:var(--d-bg);color:var(--d-fg);font-family:var(--d-font);margin-top:0;
   overflow-x:clip}   /* slides waiting off to the side must never widen the page */
 .t-body{padding:clamp(72px,7vw,112px) var(--pad) clamp(120px,11vw,168px)}
 
@@ -607,7 +608,7 @@ body:has(.stage:hover,.vp-bar:hover,.vp-ch:hover) .cursor{visibility:hidden}
 /* ── SMALLER SCREENS ── the trailer collapses to one column, pictures first, their words under them */
 @media (max-width:900px){
   .chead{padding:110px 22px 30px}
-  .deck{--row:56px;--sec:104px;--pad:22px;margin-top:48px}
+  .deck{--row:56px;--sec:104px;--pad:22px}
   .t-body{padding:56px var(--pad) 96px}
   .t-sec,.t-feat,.t-inset,.t-pair{grid-template-columns:minmax(0,1fr)}
   .t-sec > *,.t-feat > *,.t-sec > .t-text,.t-feat > .t-text,.t-lead,.t-inset > *,.t-inset.flip > *,.t-rows,.t-drop{grid-column:1 / -1}
@@ -773,6 +774,57 @@ body:has(.stage:hover,.vp-bar:hover,.vp-ch:hover) .cursor{visibility:hidden}
 .t-teaser a:hover{background:var(--d-accent);color:var(--d-on-accent)}
 .t-teaser a:active{transform:scale(.97)}
 .t-teaser svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── DECK HEAD ── the project's name and its details, under the cover, in the deck's type.
+   The name in the display face, then the details as a row of hairline-ruled cells. */
+.t-head{margin-bottom:clamp(88px,9vw,136px)}
+.t-head h1{font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(48px,7vw,104px);line-height:1;
+  letter-spacing:var(--d-htrack);color:var(--d-fg);text-wrap:balance}
+.t-meta{display:grid;grid-template-columns:1fr 1.7fr 1.4fr .6fr;margin-top:clamp(28px,3vw,44px);
+  border-top:1px solid var(--d-line);border-bottom:1px solid var(--d-line)}
+.t-meta > div{padding:22px 24px 24px;border-left:1px solid var(--d-line);min-width:0}
+.t-meta:has(> div:nth-child(3):last-child){grid-template-columns:1fr 1.7fr 1fr}   /* three details (DROBE) still fill the row */
+.t-meta > div:first-child{padding-left:0;border-left:0}
+.t-meta dt{font-size:12px;font-weight:var(--d-bw,600);letter-spacing:.06em;text-transform:uppercase;color:var(--d-accent);margin-bottom:10px}
+.t-meta dd{font-size:clamp(15px,1.2vw,17px);line-height:1.45;color:var(--d-fg)}
+
+/* ── DECK END ── where next: the full case study (filled, the deck's text colour on its ground,
+   the accent on hover), Behance as a quiet line, the next project as an outlined card. */
+.t-end{display:grid;gap:16px;margin-top:var(--sec)}
+.t-bh,.t-next{display:flex;align-items:center;gap:28px;padding:clamp(26px,3vw,40px) clamp(24px,3.2vw,44px);
+  border-radius:var(--d-r);text-decoration:none;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease}
+.t-bh > div,.t-next > div{flex:1;min-width:0}
+.t-bh h2,.t-next h2{font-family:var(--d-head);font-weight:var(--d-hw);letter-spacing:var(--d-htrack);line-height:1.05}
+.t-bh{background:var(--d-fg);color:var(--d-bg)}
+.t-bh h2{font-size:clamp(28px,3.6vw,52px)}
+.t-bh p{margin-top:12px;max-width:52ch;font-size:16px;line-height:1.55;opacity:.72}
+.t-bh:hover{background:var(--d-accent);color:var(--d-on-accent)}
+.t-next{border:1px solid var(--d-line);background:var(--d-card);color:var(--d-fg)}
+.t-next h2{font-size:clamp(24px,2.6vw,38px)}
+.t-next:hover{border-color:var(--d-accent)}
+.t-bh:active,.t-next:active{transform:scale(.99);transition-duration:.05s}
+.t-arrow{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;transition:transform .18s ease,background .18s,color .18s}
+.t-arrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-bh .t-arrow{background:var(--d-bg);color:var(--d-fg)}
+.t-next .t-arrow{border:1px solid var(--d-line);color:var(--d-fg)}
+.t-next:hover .t-arrow{background:var(--d-accent);border-color:var(--d-accent);color:var(--d-on-accent)}
+.t-bh:hover .t-arrow,.t-next:hover .t-arrow{transform:translateX(4px)}
+.t-alt{display:flex;align-items:center;gap:10px;padding:4px clamp(24px,3.2vw,44px) 12px;font-size:15px;color:var(--d-dim);text-decoration:none}
+.t-alt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-alt:hover{color:var(--d-fg)}
+/* the full pages close the same way, under the case study, on its width */
+.fend{max-width:1548px;margin:0 auto;padding:0 40px clamp(96px,9vw,140px)}
+@media (max-width:900px){
+  .t-meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .t-meta > div{padding:18px 0 18px 16px;border-top:1px solid var(--d-line)}
+  .t-meta > div:nth-child(odd){padding-left:0;border-left:0}
+  .t-meta > div:nth-child(-n+2){border-top:0}
+  .t-bh,.t-next{gap:18px}
+  .t-arrow{width:52px;height:52px}
+  .t-arrow svg{width:20px;height:20px}
+  .fend{padding:0 20px 88px}
+}
+@media (prefers-reduced-motion:reduce){.t-bh,.t-next,.t-arrow{transition:none}}
 /* the worker's whole journey on one line, problems boxed under the stage they hit */
 .u-track{grid-column:1 / -1;list-style:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:10px;position:relative;padding-top:6px}
 .u-track::before{content:"";position:absolute;left:14px;right:14px;top:20px;height:2px;background:var(--d-line)}
