@@ -1395,6 +1395,8 @@ Last updated: 2026-10-16
     - Old `.chead/.meta/.bh/.bhalt/.next` rules are still in work.css for the unused image-only full page; nothing else uses them.
     - Checked all 9 project pages at 1440 and 390: order cover→head→story→end, no overflow, no console errors.
 
+142. **Nav starts hidden on project pages (2026-12-05).** With the cover at the very top (item 141) the floating nav sat over it. `work/work.js` (end) adds `.hid` to `.navwrap` and the phone `.burger` on load whenever the page has a `.deck` (all project pages, not the home or About). It comes back on any scroll up (existing `navScroll` in lab.js), when the mouse moves within 90px of the top, or when the keyboard tabs into it. Checked: hidden on load, shown at the top edge, hidden scrolling down, shown scrolling up; home unaffected; phone burger same.
+
 ## In progress / not yet confirmed
 
 - **Items 91-102 are LIVE (item 103).** Anything the user flags on the live site from here is a normal new round.

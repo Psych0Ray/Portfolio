@@ -413,3 +413,19 @@
       scrollTrigger: { trigger: box, start: 'top 85%', end: 'top 50%', scrub: .4 } });
   });
 })();
+
+/* The nav starts tucked away on project pages, which open on the cover edge to edge, so it never
+   sits over the picture. It comes back the usual ways (any scroll up, lab.js navScroll), and also
+   when the mouse goes to the top of the screen or the keyboard tabs into it, so it can always be
+   reached even at the very top of the page. */
+(function () {
+  var wrap = document.querySelector('.navwrap'), burger = document.querySelector('.burger');
+  if (!wrap || !document.querySelector('.deck')) return;
+  wrap.classList.add('hid');
+  if (burger) burger.classList.add('hid');
+  function show() { wrap.classList.remove('hid'); if (burger) burger.classList.remove('hid'); }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse' && e.clientY < 90 && wrap.classList.contains('hid')) show();
+  }, { passive: true });
+  wrap.addEventListener('focusin', show);
+})();
