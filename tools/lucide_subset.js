@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const lucide = require(path.resolve(process.argv[2]));
-const names = ['layout-grid','users','user','calendar','clipboard-list','map-pin','wallet','file-text','credit-card',
+const names = ['layout-grid','chevron-right','navigation','truck','house','user-check','users','user','calendar','clipboard-list','map-pin','wallet','file-text','credit-card',
   'chart-column','message-square','circle-help','settings','search','download','bell','circle-check','indian-rupee',
   'trending-up','trending-down','plus','filter','arrow-right','chevron-up','chevron-down','clock','circle-alert',
   'camera','droplets','lightbulb','wind','wifi','zap','x','minus','maximize-2','triangle-alert','circle-check-big',

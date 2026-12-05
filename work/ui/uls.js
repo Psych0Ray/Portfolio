@@ -51,7 +51,15 @@
   ];
   var lang = 'en', tab = 0, fresh = null;
 
-  function img(f, w, cls) { return '<img class="ico' + (cls ? ' ' + cls : '') + '" src="' + U + f + '" width="' + w + '" height="' + w + '" alt="">'; }
+  /* every icon is Lucide (work/ui/lucide.js), the same set as the contractor dashboard and the worker app */
+  var ICON = { 'f-check.svg': 'circle-check', 'f-clock.svg': 'clock', 'f-users-sm.svg': 'users', 'f-users-lg.svg': 'users',
+    'f-attend-on.svg': 'user-check', 'f-attend-off.svg': 'user-check', 'f-assign-on.svg': 'clipboard-list', 'f-assign.svg': 'clipboard-list',
+    'f-pay-on.svg': 'indian-rupee', 'f-pay.svg': 'indian-rupee', 'f-refresh.svg': 'refresh-cw', 'f-pin.svg': 'map-pin', 'f-down.svg': 'chevron-down',
+    'fn-dash.svg': 'layout-dashboard', 'fn-schedule.svg': 'calendar', 'fn-workers.svg': 'users' };
+  function img(f, w, cls) {
+    var px = Math.round(w);
+    return '<i data-lucide="' + ICON[f] + '" class="ico' + (cls ? ' ' + cls : '') + '" style="width:' + px + 'px;height:' + px + 'px"></i>';
+  }
   function rs(n) { return '₹' + n.toLocaleString('en-IN'); }
   function now() {
     var d = new Date(), h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? 'AM' : 'PM';
@@ -119,12 +127,13 @@
           '<div><b class="r' + (bump === 'absent' ? ' bump' : '') + '">' + c.absent + '</b><small>' + t.absent + '</small></div></div>' +
         '<div class="uf-tabs" role="tablist">' + t.tabs.map(function (n, i) {
           return '<button type="button" role="tab" aria-selected="' + (i === tab) + '" data-tab="' + i + '"' + (i === tab ? ' class="on"' : '') + '>' +
-            img(icons[i][0], 17.5, 'ic-on') + img(icons[i][1], 17.5, 'ic-off') + n + '</button>';
+            img(icons[i][0], 17.5) + n + '</button>';   /* one icon; it takes the tab's colour */
         }).join('') + '</div>' +
         (tab === 0 ? attendance(t) : tab === 1 ? assign(t) : payments(t)) +
       '</div>' +
       '<div class="uf-nav"><span class="on">' + img('fn-dash.svg', 21) + t.nav[0] + '</span><span>' + img('fn-schedule.svg', 21) + t.nav[1] +
         '</span><span>' + img('fn-workers.svg', 21) + t.nav[2] + '</span></div>';
+    if (window.LUCIDE) window.LUCIDE(root, 1.75);
     fresh = null;
     if (bump) setTimeout(function () { [].forEach.call(root.querySelectorAll('.bump'), function (b) { b.classList.remove('bump'); }); }, 220);
   }

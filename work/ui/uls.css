@@ -51,6 +51,15 @@
 /* the device frame the deck puts every mobile screen in */
 .u-phone{width:398px;height:744px;border:10px solid #6b6b6b;border-radius:20px;background:#f5f5f5;overflow:hidden;
   display:flex;flex-direction:column;box-shadow:0 2px 20px rgba(0,0,0,.08);position:relative}
+/* inside the site's iPhone (work.css DEVICES) the deck's grey frame goes: the phone is the frame,
+   and the screen takes an iPhone's proportions */
+.iph .u-phone{border:0;border-radius:0;box-shadow:none;height:850px}
+/* an iPhone's status area is taller than the deck's: the Dynamic Island sits in it, clear of the
+   app. The worker app's own bar grows to it; the foreman console, which has none, gets a plain one */
+.iph .uw-status{height:50px;padding-top:4px;background:#f5f5f5;color:#111}   /* the status area is the app's own light ground, like the foreman console */
+.iph .uw-status .bars i{background:#111}
+.iph .uw-status .bars i:nth-child(4){background:rgba(17,17,17,.25)}
+.iph #uf::before{content:"";display:block;flex:none;height:50px}
 
 /* ── WORKER HOME ── */
 .uw-status{height:29px;flex:none;background:#111;display:flex;align-items:center;justify-content:space-between;padding:0 17.5px 0 23.5px;
@@ -98,7 +107,7 @@
 .uw-nav{height:80px;flex:none;background:#1a1f2e;border-top:.8px solid #e6e6e6;display:flex;justify-content:space-around;padding:4.3px 14px 0}
 .uw-nav button{display:flex;flex-direction:column;align-items:center;gap:1.75px;padding-top:7px;font-size:10px;line-height:15px;color:#999;width:56px}
 .uw-nav button.on{color:#ffd504;font-weight:500}
-.uw-nav .ni{position:relative;width:17.5px;height:17.5px}
+.uw-nav .ni{position:relative;width:22px;height:22px}
 .uw-nav .ni img{position:absolute}
 .uw-nav .badge{position:absolute;left:10.5px;top:-3.5px;width:12.25px;height:12.25px;border-radius:50%;background:#fff;color:#1a1f2e;
   font-size:8px;line-height:12.25px;font-weight:600;text-align:center}
@@ -196,6 +205,7 @@
 
 /* ── CONTRACTOR DASHBOARD (the screen is 1470 x 965 inside the deck's 12px bezel; scaled by work.js) ── */
 .ud{width:1494px;height:989px;display:flex;background:#f5f5f5;border:12px solid #525252;border-radius:34.8px;overflow:hidden;font-size:13px}
+.mac .ud{border:0;border-radius:0;width:1470px;height:965px}   /* in the MacBook the deck's own bezel goes; the screen is the laptop's */
 .ud .lc{width:16px;height:16px;stroke-width:1.75}
 .ud-side{width:209px;flex:none;background:#1a1f2e;color:#fff;display:flex;flex-direction:column}
 .ud-logo{height:55px;display:flex;align-items:center;padding:0 14px 0 15.5px;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -312,3 +322,7 @@
 .p-uls .t-band .t-media img{box-shadow:0 30px 60px -28px rgba(21,21,21,.55)}
 .p-uls .t-band .t-note.u-turn{color:#151515;font-size:clamp(28px,3.2vw,48px);line-height:1.12;font-weight:500;letter-spacing:-.03em;max-width:15ch}
 .p-uls .t-band .u-turn em{color:#151515;font-weight:900}
+
+/* Lucide icons take the text colour (currentColor): set the ones that sit on a coloured tile */
+.uw-row .tile{color:#fff}
+.uf-site > .ico:first-child{color:#f5b301}

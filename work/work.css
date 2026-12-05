@@ -775,6 +775,56 @@ body:has(.stage:hover,.vp-bar:hover,.vp-ch:hover) .cursor{visibility:hidden}
 .t-teaser a:active{transform:scale(.97)}
 .t-teaser svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
+/* ── DEVICES ── a MacBook and an iPhone, drawn in CSS so they stay sharp at any size, for every
+   product screen that is not already shown in a device on its deck. Everything is in cqw, a
+   percent of the device's own width, so the proportions hold from a phone to a 27" screen.
+   .mac   > .mac-lid > .mac-screen > (img | .stage | .t-slides-view)   then .mac-base
+   .iph   > .iph-body > .iph-island + .iph-screen > (img | .stage)
+   (cqw always measures an ancestor, so each device is the container and its body sits inside it)
+   The screen takes the height of what is in it, so nothing is cropped or letterboxed. */
+.mac{container-type:inline-size;position:relative;width:100%}
+.mac-lid{position:relative;margin:0 6.4cqw;padding:2.3cqw 1.7cqw 2.1cqw;background:#0c0c0e;
+  border-radius:2.6cqw 2.6cqw .9cqw .9cqw;
+  box-shadow:inset 0 0 0 .14cqw #2a2a2e,0 0 0 .24cqw #b9bbc0,0 0 0 .34cqw #8d8f94}
+.mac-lid::before{content:"";position:absolute;top:.85cqw;left:50%;width:.62cqw;height:.62cqw;margin-left:-.31cqw;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#3b4b62,#121822 70%)}   /* the camera */
+.mac-screen{position:relative;overflow:hidden;border-radius:.5cqw;background:#000}   /* no line-height:0: rebuilt UIs inherit it */
+.mac-screen > img,.mac-screen .shot{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+.mac-base{position:relative;height:2.5cqw;margin-top:-.1cqw;border-radius:.3cqw .3cqw 2.6cqw 2.6cqw / .3cqw .3cqw 1.9cqw 1.9cqw;
+  background:linear-gradient(to bottom,#f2f3f5 0%,#dcdee1 22%,#b9bbbf 58%,#8e9095 88%,#6f7175 100%);
+  box-shadow:0 2.2cqw 3.2cqw -1.7cqw rgba(0,0,0,.45)}
+.mac-base::before{content:"";position:absolute;top:0;left:50%;width:14cqw;height:.95cqw;margin-left:-7cqw;
+  border-radius:0 0 .9cqw .9cqw;background:linear-gradient(to bottom,#a9abb0,#d2d4d7)}   /* the thumb scoop */
+.mac-base::after{content:"";position:absolute;left:6.4cqw;right:6.4cqw;top:0;height:.22cqw;background:#5b5d61;opacity:.55}   /* the hinge */
+
+.iph{container-type:inline-size;width:min(100%,340px);margin-inline:auto}
+.iph-body{position:relative;padding:3.4cqw;background:#0a0a0b;border-radius:16.5cqw;
+  box-shadow:inset 0 0 0 .5cqw #1d1d1f,0 0 0 .9cqw #8b8e93,0 0 0 1.25cqw #55575b,0 3cqw 7cqw -3cqw rgba(0,0,0,.45)}
+.iph-body::before{content:"";position:absolute;left:-1.85cqw;top:22%;width:.75cqw;height:6.5cqw;border-radius:.4cqw 0 0 .4cqw;background:#7b7e83;
+  box-shadow:0 10.5cqw 0 0 #7b7e83,0 19cqw 0 0 #7b7e83}   /* action and volume buttons */
+.iph-body::after{content:"";position:absolute;right:-1.85cqw;top:30%;width:.75cqw;height:16cqw;border-radius:0 .4cqw .4cqw 0;background:#7b7e83}   /* side button */
+.iph-island{position:absolute;z-index:3;top:5.1cqw;left:50%;width:28cqw;height:8cqw;margin-left:-14cqw;border-radius:5cqw;background:#000}
+.iph-screen{position:relative;overflow:hidden;border-radius:13.2cqw;background:#000}
+.iph-screen > img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+.iph-screen > .stage.phone{width:100%}
+
+/* a device inside a screen feature: as wide as lets the whole laptop fit the window under the nav */
+.t-media.screen > .mac,.t-media > .mac{width:min(100%,calc((100svh - 200px) * 1.62))}
+/* the slideshow in a laptop: the screens fill its display (contained, on white, so a wider one
+   never loses its edges), and the two arrows sit together under it, not on the screen */
+.t-slides-stage{grid-column:4 / -1;grid-row:1;width:min(100%,calc((100svh - 260px) * 1.62));min-width:0}
+.mac-screen .t-slides-view{width:100%;aspect-ratio:1512 / 982;background:#fff}   /* a MacBook Pro 14" screen, the size the ICCC screens are captured at */
+.mac-screen .t-slides-view > img{height:100%;object-fit:contain;border-radius:0;box-shadow:none}
+.t-slides-nav{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.t-slides-nav .t-slides-arrow{position:static;margin:0}
+.fcs .t-slides-stage{grid-column:4 / -1}
+@media (max-width:900px){
+  .t-slides-stage{grid-column:1 / -1;grid-row:auto;width:100%}
+  .t-media.screen > .mac,.t-media > .mac{width:100%}
+  .t-slides-nav{margin-top:16px}
+  .fcs .t-slides-stage{grid-column:1 / -1}
+}
+
 /* ── DECK HEAD ── the project's name and its details, under the cover, in the deck's type.
    The name in the display face, then the details as a row of hairline-ruled cells. */
 .t-head{margin-bottom:clamp(88px,9vw,136px)}
