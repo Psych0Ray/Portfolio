@@ -1411,6 +1411,11 @@ Last updated: 2026-10-16
     - **ICCC map chips:** at the MacBook viewport the centred "Zoom 100% · clusters · devices" chip ran into the top-left stats bar. In the app source (scratchpad copy of the user's zip, `src/app/components/map-view.tsx` line 761) the chip moved to `top-[72px] left-4`, under the stats bar; map.webp and panel.webp recaptured.
     - Checked all 9 pages (home + 8 project pages) at 1440 and 390: no console errors, no overflow, no links to DROBE.
 
+145. **ICCC: an "Acknowledged" device state, in blue, across the whole app; all 7 screens recaptured (2026-12-05).** The user noticed the map had no state for an alert being worked on. Edited in the scratchpad copy of their Figma Make code; the edited source is saved as **`C:\Portfolio Stuff\ICCC code (acknowledged state).zip`** (original zip untouched; no node_modules).
+    - **Model (`data.ts`):** `DeviceStatus` gains `'acknowledged'` (`#1E88E5`, bg `#E3F2FD`); `Device.priorStatus` keeps the severity it came in with. After generation, critical/warning devices whose `alertStatus` is `'acknowledged'` become `status:'acknowledged'` (9 of them; the data is seeded, so always the same devices). Escalation tickets take priority from `priorStatus ?? status`.
+    - **Shown everywhere:** map pins and cluster colour order, cluster tooltip row, the top-left stats bar ("9 Acknowledged"), the map legend, the Active Alerts pills (now wrap whole, `flex-wrap` + `whitespace-nowrap`), the top-bar and alert-list severity filters, the alert summary (a 6th card, domain faulty counts include it), the alert list (Priority shows the original severity, Status chip "Acknowledged" blue), the device card and full report (start acknowledged; severity from `priorStatus`), and every Acknowledge button (was green, now blue: tickets, device card, full report, bulk action, row action).
+    - Recaptured map, panel, summary, list, escalation, tickets, messages (1512x982 @2x, saved 2400x1559) into `work/ui/iccc/`; summary alt text mentions acknowledged.
+
 ## In progress / not yet confirmed
 
 - **Items 91-102 are LIVE (item 103).** Anything the user flags on the live site from here is a normal new round.
