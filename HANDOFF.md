@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-10-16
+Last updated: 2026-12-05
 
 ## Project
 
@@ -1424,7 +1424,15 @@ Last updated: 2026-10-16
     - `tools/lucide_subset.js` gained moon, info, luggage, baby, cloud-rain, leaf, shield-check, smartphone, train-front, graduation-cap; `work/ui/lucide.js` regenerated (92 icons).
     - Verified with Playwright at 1440 and 390 (both pages, plus reduced motion): no console errors, no sideways overflow.
 
+147. **Reveals fixed (no more jerk), the Green Lane motion on every project page, the deck's auto-rickshaw (2026-12-05).** The user: the reveals "jerk and reveal"; Green Lane is "the best page you made so far", so the same animations and polish on the other pages; and Figma `788:283` ("veh/auto") is the correct auto.
+    - **The jerk:** most of Green Lane's chart, card and number entrances were built inside a ScrollTrigger `onEnter`, so their start state (bar at 0, card lowered, number at 0) was only applied on arrival: the finished thing showed, snapped back, then animated. `work/ui/green-lane.js` now builds every entrance as a timeline at load (`tl(trigger)`), so the scroll only presses play. Count-ups show 0 from the start in a box held at the final width (no neighbour shifts). The pin lost `anticipatePin`; `.gl-stack` bars open with a clip instead of squashing their numbers. Also: `[data-reveal]` (lab.js) switches off the element's CSS transition while it rises, since `.t-bh`/`.t-next` have `transition: transform` that chased every GSAP frame.
+    - **Shared REVEAL in `work/work.js`** (after POP): title + meta, `.cs-short`, lead, facts, every `.t-text` column (children in turn), groups (`.t-rows`, `.cs-steps`, personas, people, journey, track, phones, quotes, cards ...: `GROUPS`), table rows, the `.t-drop` before/arrow/after, slideshows / journey map / rebuilt screens, captions. Skips anything already moved (POP's scrubbed pictures and bands, a page's own script, `gl-*`), and boxes whose contents already move. Then `ScrollTrigger.sort()` + refresh (and again on load / fonts), since the Green Lane pin was created last and threw off everything below it.
+    - **Verified** with a Playwright sweep (wheel scrolling at 1440, scrolling at 390, all eight pages) that samples each element's opacity x scale every frame and flags any on-screen drop: it flags 12+ snaps on the old Green Lane script and none anywhere now; nothing left hidden, no console errors.
+    - **The auto:** `tools/green_lane_art.py` draws the deck's own auto (`AUTO_DECK`, its colours: green #1E7A3C, yellow #F2C230), mirrored to face the way it drives, at 2.5x. `AUTO_STOP` in `green-lane-art.js` went 26 → 40 so it stops short of the college pin.
+
 ## In progress / not yet confirmed
+
+- **Item 147 (reveals + the deck's auto) needs the user's eye on the live site**, especially whether the other pages now feel like Green Lane.
 
 - **Green Lane (item 146) is new:** waiting on the user's eye. Likely asks: copy edits to the trailer, which deck charts to keep on the short page, and the thumbnail's look. If the deck's survey numbers become real (survey closes at 250), update both pages' captions.
 

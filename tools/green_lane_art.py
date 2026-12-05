@@ -32,6 +32,27 @@ SRC = {
 }
 _cache = {}
 
+# the deck's auto-rickshaw (Figma ISZtMfEXM7od7IXiOC3U4b, node 788:283), paths as exported
+AUTO_DECK = (
+    '<path d="M27.29 8.885H36.176C36.429 8.885 36.671 8.985 36.849 9.164C37.028 9.342 37.128 9.584 37.128 9.837V23.482C37.128 23.735 37.028 23.977 36.849 24.155C36.671 24.334 36.429 24.434 36.176 24.434H27.29Z" fill="#1E7A3C"/>'
+    '<path d="M13.963 18.088H27.925V24.435H13.963Z" fill="#1E7A3C"/>'
+    '<path d="M3.491 16.501C3.808 13.962 5.395 11.423 7.933 9.519L9.52 8.885H14.28V24.434H3.173C2.221 22.213 2.221 19.039 3.491 16.501Z" fill="#1E7A3C"/>'
+    '<path d="M9.837 9.838H13.328V15.867H5.077C5.712 13.329 7.299 11.107 9.837 9.838Z" fill="#EAF6FA" stroke="#F2C230" stroke-width=".7616" stroke-linejoin="round"/>'
+    '<path d="M8.885 7.935C9.52 4.761 12.376 2.857 17.136 2.857H35.541C36.493 2.857 37.128 3.492 37.128 4.444V8.252H8.885Z" fill="#1A1D1B"/>'
+    '<rect x="8.568" y="8.092" width="28.56" height=".952" rx=".317" fill="#F2C230"/>'
+    '<path d="M3.491 16.818H14.28V18.246H3.491ZM27.29 16.818H37.128V18.246H27.29ZM13.963 18.088H27.925V18.881H13.963Z" fill="#F2C230"/>'
+    '<rect x="13.645" y="8.568" width=".825" height="9.837" rx=".381" fill="#1A1D1B"/>'
+    '<rect x="26.973" y="8.568" width=".825" height="9.837" rx=".381" fill="#1A1D1B"/>'
+    '<rect x="22.848" y="11.424" width="2.221" height="6.029" rx=".793" fill="#7A4524"/>'
+    '<rect x="17.771" y="16.184" width="9.202" height="1.587" rx=".635" fill="#8C5530"/>'
+    '<path d="M14.28 13.962L16.819 12.852" stroke="#1A1D1B" stroke-width=".5712" stroke-linecap="round"/>'
+    '<circle cx="3.967" cy="19.991" r=".793" fill="#FFE39A"/>'
+    '<rect x="32.368" y="19.674" width="3.491" height="1.587" rx=".317" fill="#F7E7A8"/>'
+    '<path d="M4.125 24.434C4.125 22.213 5.712 20.943 7.775 20.943S11.424 22.213 11.424 24.434ZM27.925 24.434C27.925 22.213 29.512 20.943 31.575 20.943S35.224 22.213 35.224 24.434Z" fill="#1A1D1B"/>'
+    '<circle cx="7.775" cy="24.752" r="2.697" fill="#1A1D1B"/><circle cx="7.775" cy="24.753" r="1.111" fill="#B9C2BC"/>'
+    '<circle cx="31.575" cy="24.752" r="2.697" fill="#1A1D1B"/><circle cx="31.575" cy="24.753" r="1.111" fill="#B9C2BC"/>'
+)
+
 
 def font(key, wght):
     if (key, wght) in _cache:
@@ -136,16 +157,11 @@ def build():
                f'<g fill="#d8efe0">{win}</g>'
                f'<path d="M50 -15H58Q68 -12 72 -2H50Z" fill="#d8efe0"/>'
                f'</g></g>')
-    # ── the feeder auto, waiting at station B: an auto-rickshaw side on, its open side showing,
-    #    a green body under an ink canopy, one wheel at the front and one at the back
+    # ── the feeder auto, waiting at station B: the deck's own auto-rickshaw (Figma 788:283,
+    #    "veh/auto", 38 x 28.5), drawn in its colours. It faces left in the deck, so it is
+    #    mirrored here to face the way it drives; scaled 2.5x, wheels on the road at y 11.
     out.append(f'<g class="gl-auto" transform="translate({B[0] + 54} {B[1] - 10})"><g class="gl-auto-in">'
-               f'<path d="M-40 -20V-46Q-40 -57 -29 -57H14Q27 -57 31 -46L40 -20Z" fill="{INK}"/>'
-               f'<path d="M-30 -47H2V-21H-30Z" fill="{BG}"/>'
-               f'<path d="M14 -48H19Q24 -48 26 -43L33 -22H14Z" fill="#d8efe0"/>'
-               f'<path d="M-42 -22H40Q47 -22 48 -15L49 -6Q49 0 43 0H-42Q-46 0 -46 -4V-18Q-46 -22 -42 -22Z" fill="{ACC}"/>'
-               f'<path d="M-26 -22V-10H4V-22" fill="none" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
-               f'<circle cx="-28" cy="2" r="9" fill="{INK}"/><circle cx="-28" cy="2" r="3.2" fill="{BG}"/>'
-               f'<circle cx="34" cy="2" r="9" fill="{INK}"/><circle cx="34" cy="2" r="3.2" fill="{BG}"/>'
+               f'<g transform="translate(0 11) scale(-2.5 2.5) translate(-19.8 -27.45)">{AUTO_DECK}</g>'
                f'</g></g>')
     # ── pins: home, and the college the trip ends at
     pin = 'M0 0C-5 -9 -17 -19 -17 -31A17 17 0 1 1 17 -31C17 -19 5 -9 0 0Z'

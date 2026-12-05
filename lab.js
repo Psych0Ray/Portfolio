@@ -346,8 +346,12 @@ window.WATCH_MEDIA = function(){};
        lone card does not inherit some other section's offset */
     var sibs = el.parentElement ? [].slice.call(el.parentElement.querySelectorAll(':scope > [data-reveal]')) : [];
     var n = sibs.indexOf(el);
+    /* a CSS transition on transform (the end cards' press) would chase every frame and
+       stutter, so it is off until the entrance ends */
+    el.style.transition = 'none';
     gsap.from(el,{ y:34, opacity:0, duration:.9, ease:'expo.out', delay:(n > 0 ? n % 4 : 0) * .07,
-      clearProps:'transform', scrollTrigger:{ trigger:el, start:'top 88%', once:true } });
+      clearProps:'transform', onComplete:function(){ el.style.transition = ''; },
+      scrollTrigger:{ trigger:el, start:'top 88%', once:true } });
   });
 })();
 

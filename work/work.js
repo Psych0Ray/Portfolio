@@ -414,6 +414,102 @@
   });
 })();
 
+/* ── REVEAL · the entrances every project page shares ───────────────
+   The same choreography as Green Lane's, for the parts all the decks are built from: the title
+   and its facts, each column of text (label, heading, paragraphs, one after another), rows,
+   steps, cards, tables, slideshows and phones. Each rises a short way as it fades in, on the
+   long expo ease, and the members of a group follow one another.
+
+   Two rules keep it smooth:
+   - every entrance is built when the page loads, so its first frame (lowered, clear) is already
+     in place long before it is reached; the scroll only presses play. Building it on arrival
+     shows the finished thing, snaps it back, then animates: a jerk.
+   - a CSS transition on transform would chase every frame GSAP writes and stutter, so it is
+     switched off while the entrance runs and handed back when it ends, along with the element's
+     own transform (hover lifts keep working).
+   Anything a page's own script or the scrubbed POP above already moves is left alone, and so is
+   everything under reduced motion. */
+(function reveal() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var deck = document.querySelector('.deck');
+  if (!deck) return;
+  var EASE = 'expo.out';
+  var q = function (sel, root) { return [].slice.call((root || deck).querySelectorAll(sel)); };
+  var done = [];
+  function moved(el) {
+    if (el.closest('[class*="gl-"], .t-band, .t-cover')) return true;
+    for (var n = el; n && n !== deck; n = n.parentElement) if (done.indexOf(n) > -1 || gsap.getTweensOf(n).length) return true;
+    // nor a box whose contents already move on their own (offsets would add up)
+    return done.some(function (d) { return el.contains(d); });
+  }
+  function play(targets, trigger, vars, start) {
+    targets = targets.filter(function (el) { return el && !moved(el); });
+    if (!targets.length) return;
+    targets.forEach(function (el) { done.push(el); el.style.transition = 'none'; });
+    var v = { y: 32, opacity: 0, duration: 1.1, ease: EASE, stagger: .08,
+      scrollTrigger: { trigger: trigger || targets[0], start: start || 'top 86%', once: true },
+      onComplete: function () { targets.forEach(function (el) { el.style.transition = ''; }); },
+      clearProps: 'transform,opacity' };
+    for (var k in vars) v[k] = vars[k];
+    gsap.from(targets, v);
+  }
+  var kids = function (el) { return [].slice.call(el.children); };
+
+  // the title: the name, then its facts one by one
+  q('.t-head').forEach(function (h) {
+    play(q('h1', h), h, { y: 48, duration: 1.3 }, 'top 92%');
+    play(q('.t-meta > div', h), h, { y: 20, delay: .15, stagger: .06 }, 'top 92%');
+  });
+  // the full case studies' summary under the title
+  q('.cs-short').forEach(function (d) { play(kids(d), d, { y: 20, stagger: .06 }, 'top 92%'); });
+
+  // the lead, then the facts beside it
+  q('.t-lead').forEach(function (p) { play([p], p, { y: 36, duration: 1.2 }); });
+  q('.t-facts').forEach(function (ul) { play(kids(ul), ul, { y: 28, stagger: .09 }); });
+
+  // a column of text: label, heading, paragraphs, link, a little after one another
+  q('.t-text').forEach(function (t) { play(kids(t), t, { y: 28 }); });
+
+  // rows, steps and cards: the group deals itself out
+  var GROUPS = '.t-rows, .cs-steps, .cs-marks, .cs-method, .cs-attrs, .cs-pairs, .cs-trio, .cs-personas, .cs-people, ' +
+    '.cs-journey, .cs-journey-h, .u-track, .cs-phones, .cs-quotes, .cs-groups, .cs-two, .cv-cap, .cv-steps, .cs-formula, ' +
+    '.cs-worked, .cs-story, .t-strip, .cs-links, .t-pair';
+  q(GROUPS).forEach(function (g) {
+    var n = g.children.length;
+    play(kids(g), g, { y: 36, stagger: n > 6 ? .05 : .09 });
+  });
+  q('.cs-out').forEach(function (p) { play([p], p, { y: 24 }); });
+
+  // tables: the rows fill in from the top
+  q('.cs-table').forEach(function (t) { play(q('tr', t), t, { y: 16, duration: .9, stagger: .04 }, 'top 84%'); });
+
+  // the before and after: the old number, the arrow across, then the new one
+  q('.t-drop').forEach(function (d) {
+    var c = kids(d);
+    play([c[0]], d, { y: 30 });
+    play([c[1]], d, { x: -30, y: 0, delay: .2 });
+    play([c[2]], d, { y: 30, delay: .35 });
+  });
+
+  // big pieces: a slideshow, a journey map, a rebuilt screen, a figure that is not a picture
+  q('.t-slides, .jm-wrap, .cv-hero, .t-obj').forEach(function (el) {
+    play([el], el, { y: 70, scale: .97, duration: 1.3 }, 'top 90%');
+  });
+  // captions follow what they describe
+  q('figcaption, .t-cap, .cv-replay').forEach(function (c) { play([c], c, { y: 14, duration: .9 }, 'top 92%'); });
+})();
+
+/* Pinned sections add scroll length above whatever follows them, so once everything is built the
+   triggers are put in page order and measured again, and again once images and fonts are in. */
+(function settle() {
+  if (typeof ScrollTrigger === 'undefined') return;
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
+  window.addEventListener('load', function () { ScrollTrigger.sort(); ScrollTrigger.refresh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+})();
+
 /* The nav starts tucked away on project pages, which open on the cover edge to edge, so it never
    sits over the picture. It comes back the usual ways (any scroll up, lab.js navScroll), and also
    when the mouse goes to the top of the screen or the keyboard tabs into it, so it can always be
