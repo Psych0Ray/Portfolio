@@ -186,3 +186,6 @@
 .p-relique.fcs .cs-short dt{font-family:var(--d-head);font-size:20px;font-weight:400;letter-spacing:0;text-transform:none;color:#d9cabb}
 /* the page's scrollbar and cursor in the deck's colours (hooks in lab.css) */
 :root{--sb-thumb:#c07a42;--sb-track:#100800;--sb-hover:#f2ebe3;--cur:#c07a42;--cur-edge:#100800;--cur-tag:#c07a42;--cur-tag-fg:#100800}
+
+/* in the site's MacBook the site fills a MacBook Pro 14" screen's proportions (1200 x 780) */
+.mac .rl-ui{min-height:780px}

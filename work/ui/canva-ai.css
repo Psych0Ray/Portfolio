@@ -197,3 +197,7 @@
   animation:cv-caret 1s steps(1) infinite}
 @keyframes cv-caret{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.cv-ask .typed::after{animation:none}}
+
+/* in the site's MacBook (work.css DEVICES) the editor takes a MacBook Pro 14" screen's proportions;
+   every panel is pinned to the edges, so the canvas simply grows */
+.mac .cv-ui{height:1222px}

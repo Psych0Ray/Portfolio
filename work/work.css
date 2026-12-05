@@ -833,7 +833,6 @@ body:has(.stage:hover,.vp-bar:hover,.vp-ch:hover) .cursor{visibility:hidden}
 .t-meta{display:grid;grid-template-columns:1fr 1.7fr 1.4fr .6fr;margin-top:clamp(28px,3vw,44px);
   border-top:1px solid var(--d-line);border-bottom:1px solid var(--d-line)}
 .t-meta > div{padding:22px 24px 24px;border-left:1px solid var(--d-line);min-width:0}
-.t-meta:has(> div:nth-child(3):last-child){grid-template-columns:1fr 1.7fr 1fr}   /* three details (DROBE) still fill the row */
 .t-meta > div:first-child{padding-left:0;border-left:0}
 .t-meta dt{font-size:12px;font-weight:var(--d-bw,600);letter-spacing:.06em;text-transform:uppercase;color:var(--d-accent);margin-bottom:10px}
 .t-meta dd{font-size:clamp(15px,1.2vw,17px);line-height:1.45;color:var(--d-fg)}
