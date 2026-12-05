@@ -65,7 +65,7 @@ PROJECTS = [
     cover_alt='ICCC Surveillance cover'),
   dict(
     slug='green-lane', title='GREEN LANE', short='Green Lane',
-    meta=[('Course', 'Major project, behavioural design'),
+    meta=[('Course', 'Major project, sustainable UX'),
           ('My role', 'Research, Framework Design, UI Design'),
           ('Methods', 'Survey, 53 interviews, a field-app study'),
           ('Year', '2026')],
