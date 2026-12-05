@@ -9,7 +9,9 @@ const names = ['layout-grid','chevron-right','navigation','truck','house','user-
   'chart-column','message-square','circle-help','settings','search','download','bell','circle-check','indian-rupee',
   'trending-up','trending-down','plus','filter','arrow-right','chevron-up','chevron-down','clock','circle-alert',
   'camera','droplets','lightbulb','wind','wifi','zap','x','minus','maximize-2','triangle-alert','circle-check-big',
-  'user-plus','refresh-cw','map','layout-dashboard','ticket','message-square-text','file-text','move','star','shield','cpu','building-2','panel-right-open','menu','crown','pencil','undo-2','redo-2','message-circle','presentation','share','panel-left','shapes','type','briefcase','cloud-upload','pen-tool','folder','blocks','image-plus','chart-no-axes-column','notebook-pen','square-play','timer','layout-panel-top','grid-2x2','send-horizontal','sparkles','upload','cloud'];
+  'user-plus','refresh-cw','map','layout-dashboard','ticket','message-square-text','file-text','move','star','shield','cpu','building-2','panel-right-open','menu','crown','pencil','undo-2','redo-2','message-circle','presentation','share','panel-left','shapes','type','briefcase','cloud-upload','pen-tool','folder','blocks','image-plus','chart-no-axes-column','notebook-pen','square-play','timer','layout-panel-top','grid-2x2','send-horizontal','sparkles','upload','cloud',
+  // Green Lane: the deck's icons for situations (where nudges break) and for CLEAR + LANE
+  'moon','info','luggage','baby','cloud-rain','leaf','shield-check','smartphone','train-front','graduation-cap'];
 const pascal = n => n.split('-').map(s => s[0].toUpperCase() + s.slice(1)).join('');
 const out = {};
 for (const n of names) {

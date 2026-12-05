@@ -4,9 +4,10 @@
    layouts match the designs exactly; the markup turns them into percentages and the
    motion into container units (cqw), which keeps everything in proportion at any card size.
 
-   ULS and Relique: the pieces start stacked in the middle and fly out to their places.
+   ULS: the pieces start stacked in the middle and fly out to their places.
    Canva AI: the gradient washes in, the orb and sparkles pop, the cursor glides to the orb.
    ICCC: a field of device dots ripples out from behind the title (canvas, drawn in JS).
+   Green Lane: a city map drawn in vector (green-lane-art.js); the commute plays out on it.
    On touch screens a card turns active while it sits in the middle of the viewport.   */
 var THUMBS = (function () {
   var FW = 1192, FH = 708, CX = FW / 2, CY = FH / 2;
@@ -20,16 +21,6 @@ var THUMBS = (function () {
       ['uls-c', 815.6, 479.6, 376.5, 224, -30, 0.15, 1.8],
       ['uls-f', 550, 122, 114, 63.5, 60, 0.22, 0.7],
       ['uls-e', 569, 529, 85, 56.5, -60, 0.26, 0.7]
-    ] },
-    /* Relique is re-arranged: three artifacts over the name, three under it, each sized so
-       the composition balances around the wordmark instead of crowding one corner. */
-    'relique': { bg: '#100800', logo: ['rel-logo', 317, 301, 557.5, 117.5], pieces: [
-      ['rel-a', 34, 26, 286, 271.5, -30, 0.00, 1.6],     /* bracelets, top left */
-      ['rel-e', 520, 58, 142, 168, 20, 0.08, 0.9],       /* relief panel, top middle */
-      ['rel-b', 866, 28, 250, 250, 35, 0.04, 1.3],       /* claw ornament, top right */
-      ['rel-c', 150, 470, 176, 178, -25, 0.12, 1.1],     /* coin, bottom left */
-      ['rel-f', 488, 452, 224, 224, 40, 0.16, 1.0],      /* dagger, bottom middle */
-      ['rel-d', 882, 424, 262, 265, -20, 0.10, 1.7]      /* head, bottom right */
     ] },
     'canva-ai': { bg: '#FFFFFF', logo: ['canva-logo', 296, 249, 600, 211] },
     'iccc-surveillance': { bg: '#FFFFFF', logo: ['iccc-logo', 152.8, 306.9, 889, 93] }
@@ -54,6 +45,9 @@ var THUMBS = (function () {
   }
 
   function html(slug, name) {
+    if (slug === 'green-lane' && window.GL_ART) {
+      return '<div class="wc-thumb th th-green-lane" style="--thbg:#f3f3ee">' + GL_ART.svg + '</div>';
+    }
     var d = DATA[slug]; if (!d) return '<div class="wc-thumb slot"></div>';
     var out = '<div class="wc-thumb th th-' + slug + '" style="--thbg:' + d.bg + '">';
     if (slug === 'canva-ai') {
@@ -144,20 +138,21 @@ var THUMBS = (function () {
     var cards = [].slice.call(root.querySelectorAll('.wc'));
     cards.forEach(function (card) {
       var th = card.querySelector('.th'); if (!th) return;
-      var field = dotField(th);
+      var gl = th.querySelector('svg.gl');
+      var field = gl ? GL_ART.journey(gl) : dotField(th);
       function set(on) { th.classList.toggle('on', on); if (field) field.set(on); }
       card._thSet = set;
       if (hover) {
         card.addEventListener('pointerenter', function () { set(true); });
         card.addEventListener('pointerleave', function () {
           set(false); th.style.setProperty('--px', 0); th.style.setProperty('--py', 0);
-          if (field) field.point(-1e4, -1e4);
+          if (field && field.point) field.point(-1e4, -1e4);
         });
         card.addEventListener('pointermove', function (e) {
           var r = th.getBoundingClientRect();
           th.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
           th.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
-          if (field) field.point(e.clientX - r.left, e.clientY - r.top);
+          if (field && field.point) field.point(e.clientX - r.left, e.clientY - r.top);
         });
       }
       card.addEventListener('focus', function () { set(true); });

@@ -1,0 +1,367 @@
+/* Green Lane, in the style of its own deck (Figma ISZtMfEXM7od7IXiOC3U4b, the light column from 659:4):
+   a pale chalk ground, Instrument Sans at 500 with tight tracking, deep forest ink, a small green label over
+   every heading, and greens for data: #3fb86a for the green choice, lime #7fb646 for agreement, pale lime for
+   disagreement, and one orange (#e8913f) for the moments a nudge breaks. The app screens are the deck's own
+   (dark, Hanken Grotesk), shown as images in the CSS iPhone.
+   The deck's bright green fails contrast as text on the chalk ground, so text and lines that must be read
+   take a deeper green (--d-accent, 4.8:1); the bright green only fills shapes.
+   Every chart is plain HTML and is complete without script. green-lane.js only animates it in. */
+
+.p-green-lane{--d-bg:#f3f3ee;--d-fg:#12382b;--d-dim:#55625a;--d-soft:#65716a;--d-line:#dbe1d5;--d-card:#eaf0e3;
+  --d-accent:#1f7a45;--d-on-accent:#fff;--d-font:'Instrument Sans',system-ui,sans-serif;--d-head:'Instrument Sans',system-ui,sans-serif;
+  --d-hw:500;--d-lw:400;--d-bw:600;--d-htrack:-.02em;--d-r:20px;--d-sr:14px;
+  --d-shadow:0 0 0 1px rgba(18,56,43,.06),0 28px 56px -30px rgba(18,56,43,.4);
+  --gl-green:#3fb86a;--gl-lime:#7fb646;--gl-pale:#d4e899;--gl-orange:#e8913f;--gl-orange-ink:#a6551a;--gl-panel:#fbfbf8;
+  --gl-app:#1c1c1c;--gl-app-green:#6fd39a;--gl-ease:cubic-bezier(.16,1,.3,1)}
+/* the nav while the page is under it (work.css, INSIDE THE WORK) */
+.on-deck{--n-bg:#f3f3ee;--n-fg:#12382b;--n-line:#dbe1d5;--n-accent:#1f7a45;--n-on-accent:#fff;--n-shadow:0 12px 30px -16px rgba(18,56,43,.35)}
+/* the page's scrollbar and cursor in the deck's colours (hooks in lab.css) */
+:root{--sb-thumb:#1f7a45;--sb-track:#eaf0e3;--sb-hover:#12382b;--cur:#3fb86a;--cur-edge:#12382b;--cur-tag:#12382b;--cur-tag-fg:#f3f3ee}
+
+/* ── the cover: the map, drawn (tools/green_lane_art.py), wider than its frame so any window is filled ── */
+.t-cover-svg{height:min(86svh,64vw);min-height:420px;overflow:hidden;background:var(--d-bg)}
+.t-cover-svg svg.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t-cover-svg::after{height:16%}
+@media (max-width:700px){.t-cover-svg{height:auto;min-height:0;aspect-ratio:1}.t-cover-svg svg.gl{scale:1.12}}
+
+/* the deck's label: green words over the heading, no mark beside them */
+.p-green-lane .cs-label{margin-bottom:16px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--d-accent)}
+.p-green-lane .cs-label::before{display:none}
+.p-green-lane .t-text > .cs-label{margin-bottom:14px}
+.p-green-lane .t-meta dt{color:var(--d-accent)}
+.p-green-lane .t-facts b{color:var(--d-fg)}
+.p-green-lane .t-facts{border-top-color:var(--d-fg)}
+.p-green-lane .t-h{max-width:24ch}
+/* the app screens carry their own status bar and island */
+.p-green-lane .iph-island{display:none}
+
+/* a figure that holds a chart: on the text line in the short page, the full width in the full one */
+.gl-fig{grid-column:4 / -1;margin:0;min-width:0}
+.gl-fig.wide{grid-column:1 / -1}
+.fcs .gl-fig{grid-column:1 / -1}
+.gl-fig > figcaption,.gl-note{margin-top:20px;font-size:14px;line-height:1.5;color:var(--d-soft);max-width:60ch}
+.gl-fig > figcaption b,.gl-note b{color:var(--d-fg);font-weight:var(--d-bw)}
+.gl-panel{background:var(--gl-panel);border:1px solid var(--d-line);border-radius:var(--d-r);padding:clamp(22px,2.6vw,36px)}
+.gl-key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:22px;font-size:13px;color:var(--d-dim)}
+.gl-key span{display:inline-flex;align-items:center;gap:8px}
+.gl-key span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--k)}
+
+/* ── a quote from an interview, large, in the deck's head face, its marks hung outside the line ── */
+.gl-quote{grid-column:4 / -1;margin:0}
+.fcs .gl-quote{grid-column:1 / span 10}
+.gl-quote p{font-family:var(--d-head);font-weight:400;font-size:clamp(24px,2.6vw,38px);line-height:1.3;letter-spacing:-.015em;color:var(--d-fg);
+  max-width:30ch;text-wrap:balance}
+.gl-quote p{text-indent:-.42em}
+.gl-quote figcaption{margin-top:16px;font-size:14px;color:var(--d-soft)}
+
+/* ── survey: agree to the right of a centre line, disagree to its left, the mean on the end ── */
+.gl-div{list-style:none}
+.gl-div-h,.gl-div li{display:grid;grid-template-columns:minmax(150px,1.15fr) minmax(0,1fr) minmax(0,1fr) 52px;column-gap:0;align-items:center}
+.gl-div-h{font-size:13px;color:var(--d-soft);padding-bottom:12px}
+.gl-div-h span:nth-child(2){justify-self:end;padding-right:12px;color:var(--gl-orange-ink)}
+.gl-div-h span:nth-child(3){padding-left:12px;color:var(--d-accent)}
+.gl-div-h span:last-child{text-align:right}
+.gl-div li{padding:9px 0}
+.gl-div .k{font-size:clamp(14px,1.1vw,16px);line-height:1.35;color:var(--d-fg);padding-right:16px}
+.gl-div .dis,.gl-div .agr{position:relative;display:flex;align-items:center;gap:8px;height:30px}
+.gl-div .dis{flex-direction:row-reverse;border-right:1px solid var(--d-fg)}
+.gl-div .agr{padding-left:0}
+.gl-div i{display:block;height:26px;border-radius:6px}
+.gl-div .dis i{width:calc(var(--d) / var(--max,70) * (100% - 44px))}
+.gl-div .agr i{width:calc(var(--a) / var(--max,70) * (100% - 44px))}
+.gl-div .dis i{background:var(--gl-pale);border-radius:6px 0 0 6px;transform-origin:100% 50%}
+.gl-div .agr i{background:var(--gl-lime);border-radius:0 6px 6px 0;transform-origin:0 50%}
+.gl-div b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--d-dim)}
+.gl-div .agr b{color:var(--d-accent)}
+.gl-div .m{text-align:right;font-family:var(--d-head);font-size:16px;font-variant-numeric:tabular-nums;color:var(--d-fg)}
+.gl-div li.low .m{color:var(--gl-orange-ink)}
+@media (max-width:700px){
+  .gl-div-h{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  .gl-div-h span:first-child{display:none}
+  .gl-div li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;row-gap:6px;padding:10px 0}
+  .gl-div .k{grid-column:1 / -1;padding:0}
+}
+
+/* ── a question's answers as one bar split by how many people gave each (of 53) ── */
+.gl-stack{display:grid;row-gap:26px}
+.gl-stack h4{margin-bottom:10px;font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(17px,1.4vw,20px);letter-spacing:var(--d-htrack);color:var(--d-fg)}
+.gl-stack ol{list-style:none;display:flex;gap:5px}
+.gl-stack li{flex:var(--n) 1 0;min-width:0}
+.gl-stack i{display:flex;align-items:center;height:42px;padding:0 12px;border-radius:8px;background:var(--gl-lime);font-style:normal;font-family:var(--d-head);
+  font-size:19px;color:#0b1a12;transform-origin:0 50%;font-variant-numeric:tabular-nums}
+.gl-stack li.no i{background:var(--gl-pale)}
+.gl-stack li.mid i{background:#5fb07a}
+.gl-stack li.na i{background:#e3e8dc;color:var(--d-dim)}
+.gl-stack span{display:block;margin-top:7px;padding-left:2px;font-size:13px;line-height:1.3;color:var(--d-dim);overflow-wrap:anywhere}
+/* phones: too narrow to split one bar, so each answer gets its own row, still to scale */
+@media (max-width:700px){
+  .gl-stack ol{flex-direction:column;gap:6px}
+  .gl-stack li{flex:none;display:flex;align-items:center;gap:10px}
+  .gl-stack i{flex:none;width:calc(var(--n) / 25 * 55%);min-width:36px;height:32px;padding:0 8px;font-size:15px}
+  .gl-stack span{margin:0;font-size:13px}
+}
+
+/* ── shares of people, one bar each, no track behind it ── */
+.gl-hbar{list-style:none;display:grid;row-gap:14px}
+.gl-hbar li{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(0,2fr);column-gap:20px;align-items:center}
+.gl-hbar .k{display:block;font-size:clamp(15px,1.15vw,17px);line-height:1.35;color:var(--d-fg)}
+.gl-hbar .bar{position:relative;height:34px;display:flex;align-items:center}
+.gl-hbar i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v) / 100 * (100% - 64px));border-radius:8px;background:var(--gl-green);transform-origin:0 50%}
+.gl-hbar b{position:relative;z-index:1;margin-left:calc(var(--v) / 100 * (100% - 64px) + 12px);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--d-fg);white-space:nowrap}
+.gl-hbar li.hot i{background:var(--gl-orange)}
+.gl-hbar li.hot b{color:var(--gl-orange-ink)}
+.gl-hbar li.soft i{background:var(--gl-lime)}
+.gl-hbar li.dim i{background:#c9d3c2}
+.gl-hbar li.dim b{color:var(--d-dim)}
+/* the situations carry the deck's icons in a ring */
+.gl-hbar .ic-ring{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gl-panel);border:1px solid var(--d-line);color:var(--d-accent)}
+.gl-hbar li.hot .ic-ring{color:var(--gl-orange-ink)}
+.gl-hbar .ic-ring .lc{width:20px;height:20px}
+.gl-hbar.big .bar{height:44px}
+.gl-hbar.big b{font-size:17px}
+.gl-hbar.big .k{display:flex;align-items:center;gap:14px;font-size:clamp(16px,1.4vw,20px)}
+@media (max-width:700px){
+  .gl-hbar li{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .gl-hbar .ic-ring{width:36px;height:36px}
+}
+
+/* ── the analysis, narrowing: each bar's length is the count on a log scale ── */
+.gl-funnel{list-style:none;display:grid;row-gap:10px}
+.gl-funnel li{display:grid;grid-template-columns:minmax(0,3fr) minmax(170px,1fr);column-gap:24px;align-items:center}
+.gl-funnel i{display:block;height:46px;width:var(--w);min-width:10px;border-radius:10px;background:var(--gl-green);opacity:var(--o,1);transform-origin:0 50%}
+.gl-funnel div{display:flex;align-items:baseline;gap:12px}
+.gl-funnel b{font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(28px,2.6vw,40px);letter-spacing:-.03em;line-height:1;color:var(--d-fg);
+  font-variant-numeric:tabular-nums;min-width:3.2ch}
+.gl-funnel span{font-size:15px;line-height:1.3;color:var(--d-dim)}
+.gl-funnel li:last-child i{background:var(--d-fg)}
+@media (max-width:700px){.gl-funnel li{grid-template-columns:minmax(0,1fr);row-gap:6px}.gl-funnel i{height:30px}}
+
+/* ── the eight themes: how many of the 53 said it ── */
+.gl-themes{list-style:none;border-top:1px solid var(--d-line)}
+.gl-themes li{display:grid;grid-template-columns:44px minmax(0,1.6fr) minmax(0,1fr) 92px;column-gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--d-line)}
+.gl-themes .n{font-size:13px;font-weight:600;color:var(--d-accent)}
+.gl-themes h3{font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(17px,1.4vw,21px);line-height:1.3;letter-spacing:var(--d-htrack);color:var(--d-fg)}
+.gl-themes p{margin-top:4px;font-size:14px;line-height:1.45;color:var(--d-dim)}
+.gl-themes .bar{position:relative;height:10px}
+.gl-themes .bar i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v) / 53 * 100%);border-radius:5px;background:var(--gl-green);transform-origin:0 50%}
+.gl-themes .bar i::after{content:"";position:absolute;right:-1px;top:-5px;bottom:-5px;width:2px;border-radius:1px;background:var(--d-fg)}
+.gl-themes b{text-align:right;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--d-fg)}
+.gl-themes b small{display:block;font-size:12px;font-weight:400;color:var(--d-soft)}
+.gl-themes li.all .bar i{background:var(--d-fg)}
+@media (max-width:760px){
+  .gl-themes li{grid-template-columns:34px minmax(0,1fr) 74px;row-gap:12px}
+  .gl-themes .bar{grid-column:2 / -1;grid-row:2}
+  .gl-themes b{grid-row:1;grid-column:3}
+}
+
+/* ── one dot per switch away from the nudge; the ones nothing could fix, orange ── */
+.gl-dots{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:clamp(4px,.6vw,8px);max-width:760px;list-style:none}
+.gl-dots li{aspect-ratio:1;border-radius:50%;background:var(--gl-green)}
+.gl-dots li.x{background:var(--gl-orange)}
+@media (max-width:700px){.gl-dots{grid-template-columns:repeat(13,minmax(0,1fr))}}
+
+/* ── CLEAR + LANE: the rider layer on top, the four owners under it ── */
+.gl-fw{grid-column:1 / -1;display:grid;row-gap:clamp(36px,4vw,56px)}
+.gl-layer{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start}
+.gl-layer > header{grid-column:1 / span 3;padding-top:6px}
+.gl-layer > header p{font-size:13px;color:var(--d-accent)}
+.gl-layer > header h3{margin-top:10px;font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:var(--d-htrack);color:var(--d-fg)}
+.gl-layer > header span{display:block;margin-top:12px;font-size:15px;line-height:1.45;color:var(--d-dim);max-width:22ch}
+.gl-layer > ol{grid-column:4 / -1;list-style:none;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:var(--gut)}
+.gl-layer.lane > ol{--cols:4}
+.gl-l{position:relative;display:flex;flex-direction:column;min-height:236px;padding:22px 22px 24px;border-radius:var(--d-r);background:var(--gl-panel);
+  border:1px solid var(--d-line);overflow:hidden}
+.gl-layer.lane .gl-l{background:var(--d-card);min-height:200px}
+.gl-l .lt{display:block;font-family:var(--d-head);font-weight:400;font-size:clamp(56px,5.2vw,80px);line-height:.9;letter-spacing:-.03em;color:var(--d-accent)}
+.gl-l .lt{overflow:hidden;padding-top:.04em}
+.gl-l .lt span{display:inline-block}
+.gl-l .lc{position:absolute;right:20px;top:22px;width:22px;height:22px;color:var(--d-accent)}
+.gl-l h4{margin-top:auto;padding-top:22px;font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(17px,1.35vw,20px);line-height:1.25;letter-spacing:var(--d-htrack);color:var(--d-fg)}
+.gl-l p{margin-top:8px;font-size:14px;line-height:1.45;color:var(--d-dim)}
+.gl-bridge{margin-left:calc((100% - 11 * var(--gut)) / 12 * 3 + 3 * var(--gut));display:flex;align-items:center;gap:14px;font-size:14px;color:var(--d-soft)}
+.gl-bridge::before,.gl-bridge::after{content:"";flex:1;height:0;border-top:1.5px dashed color-mix(in srgb,var(--gl-green) 70%,transparent)}
+.fcs .gl-layer > header{grid-column:1 / -1;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.fcs .gl-layer > header h3{margin:0;font-size:clamp(34px,3.4vw,48px)}
+.fcs .gl-layer > header span{margin:0;max-width:none}
+.fcs .gl-layer > ol{grid-column:1 / -1}
+.fcs .gl-bridge{margin-left:0}
+@media (max-width:1100px){
+  .gl-layer > header,.gl-layer > ol{grid-column:1 / -1}
+  .gl-bridge{margin-left:0}
+  .gl-layer > header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+  .gl-layer > header h3{margin:0}
+  .gl-layer > header span{margin:0;max-width:none}
+}
+@media (max-width:900px){
+  .gl-layer > ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gl-l,.gl-layer.lane .gl-l{min-height:0}
+  .gl-l h4{padding-top:28px}
+}
+@media (max-width:420px){.gl-layer > ol{grid-template-columns:minmax(0,1fr)}}
+
+/* ── when not to nudge: five questions down a line; any one that fires turns the card off ── */
+.gl-gate-wrap{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:40px;align-items:center}
+.gl-gate{grid-column:1 / span 7;list-style:none;position:relative;counter-reset:g}
+.gl-gate::before{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:2px;background:var(--d-line)}
+.gl-gate .spine{position:absolute;left:19px;top:22px;bottom:22px;width:2px;background:var(--gl-green);transform-origin:50% 0}
+.gl-gate li{counter-increment:g;position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:center;padding:12px 0}
+.gl-gate li::before{content:counter(g);position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:var(--d-bg);border:2px solid var(--gl-green);font-size:14px;font-weight:600;color:var(--d-fg);transition:background .4s var(--gl-ease),color .4s var(--gl-ease)}
+.gl-gate .q{font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(17px,1.4vw,21px);line-height:1.3;letter-spacing:var(--d-htrack);color:var(--d-fg)}
+.gl-gate .a{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;line-height:1.3;
+  color:var(--gl-orange-ink);border:1.5px solid color-mix(in srgb,var(--gl-orange) 70%,transparent);background:color-mix(in srgb,var(--gl-orange) 8%,transparent)}
+.gl-gate .a::before{content:"yes";font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.gl-gate li.no .a::before{content:"no"}
+.gl-gate li.lit::before{background:var(--gl-green);color:#0b1a12}
+.gl-gate-out{grid-column:9 / -1;display:grid;justify-items:start;gap:16px}
+.gl-gate-out > p{font-size:14px;line-height:1.45;color:var(--d-soft);max-width:34ch}
+.fcs .gl-gate{grid-column:1 / span 7}
+.fcs .gl-gate-out{grid-column:8 / -1}
+@media (max-width:1000px){
+  .gl-gate,.gl-gate-out,.fcs .gl-gate,.fcs .gl-gate-out{grid-column:1 / -1}
+  .gl-gate li{grid-template-columns:40px minmax(0,1fr);row-gap:8px}
+  .gl-gate .a{grid-column:2}
+}
+
+/* the card the rider sees, set in the app's own colours (the deck's UI slides) */
+.gl-card{width:min(100%,380px);padding:22px 22px 20px;border-radius:22px;background:var(--gl-app);color:#fff;border:1.5px solid var(--gl-app-green);
+  box-shadow:0 18px 36px -24px rgba(10,30,20,.5);font-family:var(--d-font)}
+.gl-card .t{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gl-app-green)}
+.gl-card .t span:last-child{letter-spacing:0;text-transform:none;font-weight:500;color:#a6a6a6}
+.gl-card .h{margin-top:12px;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.gl-card .s{margin-top:4px;font-size:14px;color:#a6a6a6}
+.gl-card .save{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:7px 12px;border-radius:999px;background:#183a27;color:var(--gl-app-green);font-size:13px;font-weight:600}
+.gl-card ul{list-style:none;margin-top:14px;display:grid;gap:6px;font-size:13px;color:#cfcfcf}
+.gl-card .why{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #2e2e2e;font-size:13px;color:#a6a6a6}
+.gl-card .why b{padding:8px 16px;border-radius:999px;background:#fff;color:#111;font-weight:600}
+.gl-silent{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1.5px dashed var(--d-line);font-size:14px;color:var(--d-dim)}
+
+/* ── twelve concepts against six criteria, 1 weak to 3 strong ── */
+.gl-heat{grid-column:1 / -1;overflow-x:auto;overscroll-behavior-x:contain}
+.gl-heat table{width:100%;min-width:760px;border-collapse:separate;border-spacing:6px 6px;font-size:15px}
+.gl-heat th{padding:0 4px 6px;font-size:12px;font-weight:500;line-height:1.25;color:var(--d-soft);text-align:center;vertical-align:bottom}
+.gl-heat th:nth-child(-n+2){text-align:left}
+.gl-heat td{height:36px}
+.gl-heat td.id{width:44px;font-size:13px;font-weight:600;color:var(--d-accent)}
+.gl-heat td.nm{color:var(--d-fg);white-space:nowrap;padding-right:12px}
+.gl-heat td.s{width:11%;border-radius:8px}
+.gl-heat td.s1{background:#e4eadc}
+.gl-heat td.s2{background:#c9ecd2}
+.gl-heat td.s3{background:var(--gl-green)}
+.gl-heat td.tot{width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;color:var(--d-dim)}
+.gl-heat tr.pick td.nm{font-weight:600}
+.gl-heat tr.pick td.tot{color:var(--d-fg)}
+.gl-heat tr.pick td.tot span{margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--d-fg);color:var(--d-bg);font-size:12px}
+.gl-heat tr.merge td{border-top:1px solid var(--d-line);padding-top:4px}
+.gl-heat .sr-only{position:absolute}
+
+/* ── twelve insights fall into five conditions and one system layer: lines run from each to its home ── */
+.gl-syn{grid-column:1 / -1;position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(80px,1fr) minmax(0,1fr);grid-auto-rows:46px;column-gap:0}
+.gl-syn > svg{grid-column:2;grid-row:1 / span 12;width:100%;height:100%;overflow:visible}
+.gl-syn > svg path{fill:none;stroke:var(--gl-green);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.gl-syn-g{display:contents}
+.gl-syn-g ol{grid-column:1;grid-row:var(--r) / span var(--n);list-style:none;display:grid;grid-auto-rows:46px}
+.gl-syn-g li{position:relative;align-self:center;padding-left:38px;font-size:clamp(15px,1.15vw,17px);line-height:1.3;color:var(--d-fg)}
+.gl-syn-g li span{position:absolute;left:0;top:.2em;font-size:12px;color:var(--d-accent)}
+.gl-syn-t{grid-column:3;grid-row:var(--r) / span var(--n);align-self:center;display:flex;align-items:center;gap:18px;height:64px;padding:0 20px;
+  border-radius:16px;background:var(--gl-panel);border:1px solid var(--d-line);font-size:clamp(16px,1.3vw,19px);color:var(--d-fg)}
+.gl-syn-t b{font-family:var(--d-head);font-weight:400;font-size:34px;line-height:1;color:var(--d-accent);min-width:.9em}
+.gl-syn-t.lane{background:var(--gl-green);border-color:var(--gl-green);color:#0b1a12}
+.gl-syn-t.lane b{color:#0b1a12;font-size:30px}
+@media (max-width:900px){
+  .gl-syn{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;row-gap:22px}
+  .gl-syn > svg{display:none}
+  .gl-syn-g{display:flex;flex-direction:column-reverse;gap:10px}
+  .gl-syn-g ol{grid-auto-rows:auto;gap:8px;padding-left:20px}
+}
+
+/* ── the journey: the screens in a row, panned sideways as the page scrolls (green-lane.js); without
+   script, or on a phone, the row scrolls sideways under the finger ── */
+.gl-pan{grid-column:1 / -1;margin-inline:calc(var(--pad) * -1);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:8px var(--pad) 12px;scroll-padding-inline:var(--pad)}
+.gl-pan::-webkit-scrollbar{display:none}
+.gl-pan-track{list-style:none;display:flex;gap:clamp(28px,3.4vw,56px);width:max-content}
+.gl-pan-track > li{scroll-snap-align:start;flex:none;display:grid;grid-template-rows:auto 1fr;width:var(--ph);--ph:clamp(220px,calc((100svh - 330px) * .47),300px)}
+.gl-pan-track > li.pair{width:calc(var(--ph) * 2 + clamp(16px,1.6vw,24px))}
+.gl-pan-track .phones{display:flex;gap:clamp(16px,1.6vw,24px)}
+.gl-pan-track .iph{width:var(--ph);margin:0}
+.gl-pan-track .cap{margin-top:22px;max-width:34ch}
+.gl-pan-track .cap b{display:block;font-size:13px;font-weight:600;color:var(--d-accent)}
+.gl-pan-track .cap strong{display:block;margin-top:6px;font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(18px,1.5vw,22px);line-height:1.25;letter-spacing:var(--d-htrack);color:var(--d-fg)}
+.gl-pan-track .cap span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--d-dim)}
+.gl-pan-track > li.quiet .cap b{color:var(--gl-orange-ink)}
+/* pinned (desktop, with script): the row is moved by the scroll instead of scrolled */
+.gl-pan.pinned{overflow:visible;scroll-snap-type:none}
+.gl-pan.pinned .gl-pan-track{will-change:transform}
+.gl-pan-hint{grid-column:1 / -1;margin-top:-56px;font-size:13px;color:var(--d-soft)}
+.gl-pinned .gl-pan-hint{display:none}
+@media (max-width:900px){.gl-pan-track > li{--ph:min(62vw,250px)}}
+
+/* ── the screens in pairs, as the deck groups them, each with the guidelines it applies ── */
+.gl-pair{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:28px;align-items:center}
+.gl-pair .phones{grid-column:1 / span 7;display:flex;justify-content:center;gap:clamp(18px,2.4vw,36px)}
+.gl-pair .iph{width:min(46%,280px);margin:0}
+.gl-pair .t-text{grid-column:8 / -1}
+.gl-tags{list-style:none;margin-top:20px;display:grid;gap:10px}
+.gl-tags li{position:relative;padding-left:64px;font-size:15px;line-height:1.45;color:var(--d-dim)}
+.gl-tags li b{position:absolute;left:0;top:0;padding:2px 9px;border-radius:999px;background:var(--gl-green);color:#0b1a12;font-size:12px;font-weight:600}
+@media (max-width:900px){.gl-pair .phones,.gl-pair .t-text{grid-column:1 / -1}}
+
+/* ── 27 guidelines by owner, each rated ── */
+.gl-guides{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--gut)}
+.gl-own{padding:24px 26px 26px;border-radius:var(--d-r);background:var(--gl-panel);border:1px solid var(--d-line)}
+.gl-own header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.gl-own header .lc{width:22px;height:22px;color:var(--d-accent)}
+.gl-own header h3{flex:1;font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(19px,1.5vw,22px);letter-spacing:var(--d-htrack);color:var(--d-fg)}
+.gl-own header b{font-family:var(--d-head);font-weight:400;font-size:clamp(36px,3.2vw,48px);line-height:1;color:var(--d-accent)}
+.gl-own ol{list-style:none;display:grid;gap:10px}
+.gl-own.apps ol{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.gl-own li{display:grid;grid-template-columns:34px 14px minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px;line-height:1.4;color:var(--d-fg)}
+.gl-own li span{font-size:12px;color:var(--d-accent)}
+.gl-own li i{width:11px;height:11px;border-radius:50%;background:var(--gl-green);transform:translateY(1px)}
+.gl-own li.m i{background:transparent;border:2px solid var(--gl-green)}
+.gl-own li.t i{background:transparent;border:2px dotted var(--gl-orange)}
+.gl-guides .side{display:grid;gap:var(--gut);align-content:start}
+.gl-guides .gl-key{grid-column:1 / -1;margin:6px 0 0}
+.gl-key .m::before{background:transparent;border:2px solid var(--gl-green);border-radius:50%}
+.gl-key .s::before{border-radius:50%}
+.gl-key .t::before{background:transparent;border:2px dotted var(--gl-orange);border-radius:50%}
+@media (max-width:1000px){.gl-guides{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.gl-own.apps ol{grid-template-columns:minmax(0,1fr)}}
+
+/* ── the research questions, answered; and the line the project ends on ── */
+.gl-rq{grid-column:4 / -1;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut)}
+.fcs .gl-rq{grid-column:1 / -1}
+.gl-rq li{padding:24px 24px 26px;border-radius:var(--d-r);background:var(--gl-panel);border:1px solid var(--d-line)}
+.gl-rq li > span{font-size:13px;font-weight:600;color:var(--d-accent)}
+.gl-rq h3{margin-top:8px;font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(18px,1.45vw,21px);line-height:1.3;letter-spacing:var(--d-htrack);color:var(--d-fg)}
+.gl-rq p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--d-dim)}
+@media (max-width:760px){.gl-rq{grid-template-columns:minmax(0,1fr)}}
+.gl-close{grid-column:1 / -1;padding:clamp(48px,6vw,88px) clamp(28px,4vw,64px);border-radius:calc(var(--d-r) + 8px);background:var(--d-fg);color:var(--d-bg);overflow:hidden}
+.gl-close p{font-family:var(--d-head);font-weight:var(--d-hw);font-size:clamp(32px,4.6vw,72px);line-height:1.08;letter-spacing:-.03em;max-width:20ch;text-wrap:balance}
+.gl-close p .w{display:inline-block}
+.gl-close p em{font-style:normal;color:var(--gl-app-green)}
+.gl-close > span{display:block;margin-top:22px;font-size:15px;color:color-mix(in srgb,var(--d-bg) 70%,transparent)}
+
+/* the big numbers in a row (R2 results, the survey's who-answered) */
+.gl-stats{grid-column:4 / -1;list-style:none;display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:var(--gut);border-top:1px solid var(--d-fg);padding-top:24px}
+.fcs .gl-stats{grid-column:1 / -1}
+.gl-stats b{display:block;font-family:var(--d-head);font-weight:400;font-size:clamp(40px,4.4vw,68px);line-height:1;letter-spacing:-.04em;color:var(--d-fg);font-variant-numeric:tabular-nums}
+.gl-stats span{display:block;margin-top:12px;font-size:15px;line-height:1.45;color:var(--d-dim);max-width:26ch}
+.gl-stats li.hot b{color:var(--gl-orange-ink)}
+@media (max-width:760px){.gl-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+
+/* the process, five phases on a hairline (work.css .cs-steps), in the deck's numbering */
+.p-green-lane .cs-steps li::before{color:var(--d-accent)}
+.p-green-lane .cs-steps.n6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.p-green-lane .cs-steps.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-green-lane .cs-steps.n4{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}
+@media (max-width:900px){.p-green-lane .cs-steps,.p-green-lane .cs-steps.n6,.p-green-lane .cs-steps.n3,.p-green-lane .cs-steps.n4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
+
+/* ── motion: the states green-lane.js animates from, only once it has said it will (html.gl-js) ── */
+@media (prefers-reduced-motion:reduce){
+  .gl-gate li::before{transition:none}
+}
+
+/* phones: the page is one column, so anything set on the text line takes the full width (last, so it wins) */
+@media (max-width:900px){.deck :is(.gl-fig,.gl-quote,.gl-rq,.gl-stats,.gl-close){grid-column:1 / -1}}

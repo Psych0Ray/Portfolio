@@ -2,3 +2,4 @@
 .playwright-cli/
 tools/pdf/parts/
 tools/pdf/parts-self/
+tools/.fonts/

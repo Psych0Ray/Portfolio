@@ -64,6 +64,23 @@ PROJECTS = [
     behance='https://www.behance.net/gallery/255993261/ICCC-Surveillance-Object-Oriented-UX',
     cover_alt='ICCC Surveillance cover'),
   dict(
+    slug='green-lane', title='GREEN LANE', short='Green Lane',
+    meta=[('Course', 'Major project, behavioural design'),
+          ('My role', 'Research, Framework Design, UI Design'),
+          ('Methods', 'Survey, 53 interviews, a field-app study'),
+          ('Year', '2026')],
+    about='Green Lane nudges Indian commuters towards low-carbon trips on their own terms: one honest '
+          'option in a ride app, shown only when it saves money or time, and never when the rider is late.',
+    # no film for this one: the page closes on the framework instead
+    video=None,
+    # the deck is set in Instrument Sans; its app screens (Hanken Grotesk) are shown as images
+    fonts=['https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap'],
+    # the cover is the map drawn in vector (tools/green_lane_art.py), played once on arrival
+    libs=['ui/lucide.js', '../green-lane-art.js'],
+    cover_svg='img/thumbs/green-lane.svg',
+    behance=None, hide_behance=True,
+    cover_alt='Green Lane: a city map where a metro line and a feeder auto share one trip to college'),
+  dict(
     slug='canva-ai', title='CANVA AI REDESIGN', short='Canva AI redesign',
     meta=[('Type', 'UI/UX, conversational AI'),
           ('My role', 'Visual Design, Research &amp; Analysis, AI Response Analysis, Framework Design'),
@@ -79,24 +96,9 @@ PROJECTS = [
     libs=['ui/lucide.js'],
     behance='https://www.behance.net/gallery/241041049/Redesign-of-Canvas-AI-Model',
     cover_alt='Canva AI project cover'),
-  dict(
-    slug='relique', title='RELIQUE', short='Relique',
-    meta=[('Course', 'Semiotics and semantics'),
-          ('My role', 'Design Direction, Research, Image and Story Generation'),
-          ('Tools', 'Figma, FigJam'),
-          ('Year', '2025')],
-    about='Relique is a museum website where artifacts tell their own stories, in the first person, and the '
-          'design itself does the explaining that a label in a glass case usually does.',
-    # walkthrough of the site prototype; chapter times checked frame by frame
-    # the only video with sound: the artifacts' narration
-    video=dict(dur=545.03, label='Walkthrough of the Relique website prototype', audio=True,
-               chapters=[(0, 'Home'), (60, 'The artifact’s page'), (80, 'My Story: Akbar’s armour'),
-                         (270, 'Museum map'), (300, 'Collections'), (380, 'My Story: the Waghnakh'),
-                         (530, 'About Relique')]),
-    fonts=['https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Gelasio:ital@0;1&display=swap'],
-    behance='https://www.behance.net/gallery/241042181/Storytelling-Museum-Website',
-    cover_alt='Relique title over a dark still life painting'),
 ]
+# the order on the site (home grid and the Next links): ICCC, Green Lane, ULS, Canva AI
+ORDER = ['iccc-surveillance', 'green-lane', 'uls', 'canva-ai']
 
 
 # The index beside each full case study. Each entry is (group, label, image, y): the section
@@ -149,16 +151,23 @@ INDEX = {
     ('Design', 'See it working', '#film', 0),
     ('Wrap-up', 'Outcome and what I learnt', '#outcome', 0),
   ],
-  'relique': [
+  'green-lane': [
     ('Context', 'In short', '#short', 0),
-    ('Context', 'About the project', '#about', 0),
-    ('The website', 'Home page', '#home', 0),
-    ('The website', 'Task flow', '#flow', 0),
-    ('The website', 'Storytelling', '#story', 0),
-    ('The website', 'About us', '#us', 0),
-    ('Semiotics', 'Signs and meaning', '#signs', 0),
-    ('Wrap-up', 'The prototype', '#film', 0),
-    ('Wrap-up', 'What I learnt', '#learn', 0),
+    ('Context', 'The question', '#question', 0),
+    ('Context', 'Our process', '#process', 0),
+    ('Research', 'What was already known', '#literature', 0),
+    ('Research', 'How we asked', '#design', 0),
+    ('Research', 'The survey', '#survey', 0),
+    ('Research', 'Fifty-three interviews', '#themes', 0),
+    ('Research', 'Breaking Point', '#breaking', 0),
+    ('Framework', 'CLEAR + LANE', '#framework', 0),
+    ('Framework', 'When not to nudge', '#gate', 0),
+    ('Design', 'Twelve concepts', '#concepts', 0),
+    ('Design', 'The system', '#system', 0),
+    ('Design', 'The screens', '#screens', 0),
+    ('Design', '27 guidelines', '#guidelines', 0),
+    ('Wrap-up', 'Limits and next steps', '#next', 0),
+    ('Wrap-up', 'What it answered', '#answers', 0),
   ],
 }
 
@@ -310,10 +319,25 @@ def player(p):
             f'</figure>')
 
 
+def film(p):
+    """The project's player, or nothing for a project without a video."""
+    return player(p) if p.get('video') else ''
+
+
+def cover(p):
+    """The cover, edge to edge: the deck's cover image, or for a project whose cover is drawn
+    in vector (cover_svg), that drawing inline, so its own script can play it."""
+    if p.get('cover_svg'):
+        with open(os.path.join(ROOT, p['cover_svg']), encoding='utf-8') as f:
+            svg = f.read().replace('aria-hidden="true"', f'role="img" aria-label="{html.escape(p["cover_alt"])}"', 1)
+        return f'<figure class="t-cover t-cover-svg">{svg}</figure>'
+    return f'<figure class="t-cover">{img(p["slug"], shots(p["slug"])[0], p["cover_alt"], eager=True)}</figure>'
+
+
 def trailer(p):
     path = os.path.join(ROOT, 'tools', 'trailers', p['slug'] + '.html')
     with open(path, encoding='utf-8') as f:
-        return f.read().replace('{{video}}', player(p))
+        return f.read().replace('{{video}}', film(p))
 
 
 def full_shots(slug):
@@ -380,7 +404,7 @@ def full_page(p, nxt):
     text = written(p['slug'])
     extra = ''
     if text:
-        body = '\n<div class="fcs-body">\n' + text.replace('{{video}}', player(p)) + '</div>'
+        body = '\n<div class="fcs-body">\n' + text.replace('{{video}}', film(p)) + '</div>'
         nav = index_nav(p['slug'], {})
         for url in p.get('fonts', []):
             extra += f'\n<link href="{url}" rel="stylesheet">'
@@ -409,9 +433,12 @@ def full_page(p, nxt):
                + deck_link('t-next', f'{nxt["slug"]}.html', f'Next: {nxt["short"]}', ARROW_R, 'Next') + '\n</nav>\n')
         out += (f'\n<div class="deck fcs p-{p["slug"]}">\n'
                 f'<h1 class="sr-only">{p["short"]}, the full case study</h1>\n'
-                f'<figure class="t-cover">{img(p["slug"], shots(p["slug"])[0], p["cover_alt"], eager=True)}</figure>\n'
+                f'{cover(p)}\n'
                 f'<div class="fwrap">{nav}{body}\n</div>\n{end}</div>\n')
-        return out + FOOT.replace('<!--UI-->', '<script src="full.js"></script>' if nav else '')
+        # a drawn cover plays itself, so its project's scripts come along (the others' full
+        # pages have no rebuilt UI and load none)
+        ui = ui_scripts(p) + '\n' if p.get('cover_svg') else ''
+        return out + FOOT.replace('<!--UI-->', ui + ('<script src="full.js"></script>' if nav else ''))
     else:
         out += f'''
 <header class="fhead">
@@ -461,8 +488,15 @@ def deck_link(cls, href, title, arrow, cursor, sub='', new_tab=False):
             f'<span class="t-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{arrow}"/></svg></span></a>')
 
 
+def ui_scripts(p):
+    """The project's own scripts: its libraries, then work/ui/<slug>.js if it has one."""
+    libs = ''.join(f'<script src="{src}"></script>\n' for src in p.get('libs', []))
+    if os.path.exists(os.path.join(ROOT, 'work', 'ui', p['slug'] + '.js')):
+        libs += f'<script src="ui/{p["slug"]}.js"></script>'
+    return libs
+
+
 def page(p, nxt):
-    names = shots(p['slug'])
     full = has_full(p['slug'])
     on_profile = p['behance'] is None
     link = (p['slug'] + '-full.html') if full else (p['behance'] or BEHANCE)
@@ -496,7 +530,7 @@ def page(p, nxt):
     # and the cards that close it, all in the project's own colours and type.
     out += f'''
 <div class="deck p-{p['slug']}">
-<figure class="t-cover">{img(p['slug'], names[0], p['cover_alt'], eager=True)}</figure>
+{cover(p)}
 <div class="t-body">
 {deck_head(p['short'], p['meta'])}
 {story}
@@ -507,9 +541,7 @@ def page(p, nxt):
 </div>
 </div>
 '''
-    libs = ''.join(f'<script src="{src}"></script>\n' for src in p.get('libs', []))
-    if os.path.exists(os.path.join(ROOT, 'work', 'ui', p['slug'] + '.js')):
-        libs += f'<script src="ui/{p["slug"]}.js"></script>'
+    libs = ui_scripts(p)
     if 'cs-zoom' in story:   # a diagram that opens full size: the overlay lives in full.js
         libs += '\n<script src="full.js"></script>'
     return out + FOOT.replace('<!--UI-->', libs)
@@ -517,15 +549,17 @@ def page(p, nxt):
 
 if __name__ == '__main__':
     only = os.environ.get('ONLY')
+    PROJECTS.sort(key=lambda p: ORDER.index(p['slug']))
     for i, p in enumerate(PROJECTS):
+        nxt = PROJECTS[(i + 1) % len(PROJECTS)]
         if only and p['slug'] != only:
             continue
         dest = os.path.join(ROOT, 'work', p['slug'] + '.html')
         with open(dest, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(page(p, PROJECTS[(i + 1) % len(PROJECTS)]))
+            f.write(page(p, nxt))
         print('wrote', os.path.relpath(dest, ROOT))
         if has_full(p['slug']):
             d2 = os.path.join(ROOT, 'work', p['slug'] + '-full.html')
             with open(d2, 'w', encoding='utf-8', newline='\n') as f2:
-                f2.write(full_page(p, PROJECTS[(i + 1) % len(PROJECTS)]))
+                f2.write(full_page(p, nxt))
             print('wrote', os.path.relpath(d2, ROOT), '(written)' if written(p['slug']) else '%d images' % len(full_shots(p['slug'])))
