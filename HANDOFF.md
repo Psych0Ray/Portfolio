@@ -1432,9 +1432,14 @@ Last updated: 2026-12-05
 
 148. **ICCC: no more "the old dashboard had no map" (2026-12-05).** The user: the old dashboard did have a map; the new one made it better, but say neither, just remove the claim. Removed from the full case study the "There is no map" problem row (operators memorising device IDs and IP lists) and ", and with no map" from the old-dashboard line. Never claim the Amnex dashboard lacked a map.
 
+149. **A new auto-rickshaw, everywhere (2026-12-05).** The user found the deck's auto (Figma `788:283`, item 147) wrong and gave a reference (a classic side-on auto: green canopy, yellow cabin, open doorway, red seat and rear, single front wheel under a mudguard) to remake in the deck's illustration style, everywhere including the app, with leave to edit Figma.
+    - **The drawing** (mine, not traced): 56 x 42, flat fills, no outlines, the app's own vehicle style (like `veh/car`: soft ground shadow, dark tyres), facing right like the car. Colours: green #1E7A3C / #17592C, yellow #F2C230, red #B9412C / #962F20, cream doorway #FBF4DC, windscreen #BFE3EE. It lives as `AUTO_DECK` in `tools/green_lane_art.py`.
+    - **Figma (`ISZtMfEXM7od7IXiOC3U4b`):** every frame named `veh/auto` (42 of them on Rutujeet Jury, Final presentation, Final presentation · white, · white · corrected, Jury PPT) had its contents replaced by the new drawing, scaled to the frame and sat on its bottom edge; frame names, sizes and places unchanged. The 7 `icon/auto` line icons (the step-by-step screen) got a new outline auto in the same 1.35 stroke and their old colour. The photo `photo · feeder auto` was left alone.
+    - **The site:** the cover / home card draw it at 1.7x inside a `fill="none"` group (its outline-only path otherwise fills black); `AUTO_STOP` 44. The four phone screens with an auto were re-exported from the Final presentation light column (`659:1818` home, `659:1934` ride, `659:2189` late, `659:2429` guide) at 1000 x 2168, webp q86, RGB.
+
 ## In progress / not yet confirmed
 
-- **Item 147 (reveals + the deck's auto) needs the user's eye on the live site**, especially whether the other pages now feel like Green Lane.
+- **Items 147 and 149 (reveals; the new auto) need the user's eye on the live site**, especially whether the other pages now feel like Green Lane.
 
 - **Green Lane (item 146) is new:** waiting on the user's eye. Likely asks: copy edits to the trailer, which deck charts to keep on the short page, and the thumbnail's look. If the deck's survey numbers become real (survey closes at 250), update both pages' captions.
 

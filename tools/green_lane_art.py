@@ -32,25 +32,40 @@ SRC = {
 }
 _cache = {}
 
-# the deck's auto-rickshaw (Figma ISZtMfEXM7od7IXiOC3U4b, node 788:283), paths as exported
+# the auto-rickshaw, drawn for the deck in its flat vehicle style (the same drawing replaced every
+# veh/auto in Figma ISZtMfEXM7od7IXiOC3U4b on 2026-12-05): 56 x 42, facing right, wheels on y 40
 AUTO_DECK = (
-    '<path d="M27.29 8.885H36.176C36.429 8.885 36.671 8.985 36.849 9.164C37.028 9.342 37.128 9.584 37.128 9.837V23.482C37.128 23.735 37.028 23.977 36.849 24.155C36.671 24.334 36.429 24.434 36.176 24.434H27.29Z" fill="#1E7A3C"/>'
-    '<path d="M13.963 18.088H27.925V24.435H13.963Z" fill="#1E7A3C"/>'
-    '<path d="M3.491 16.501C3.808 13.962 5.395 11.423 7.933 9.519L9.52 8.885H14.28V24.434H3.173C2.221 22.213 2.221 19.039 3.491 16.501Z" fill="#1E7A3C"/>'
-    '<path d="M9.837 9.838H13.328V15.867H5.077C5.712 13.329 7.299 11.107 9.837 9.838Z" fill="#EAF6FA" stroke="#F2C230" stroke-width=".7616" stroke-linejoin="round"/>'
-    '<path d="M8.885 7.935C9.52 4.761 12.376 2.857 17.136 2.857H35.541C36.493 2.857 37.128 3.492 37.128 4.444V8.252H8.885Z" fill="#1A1D1B"/>'
-    '<rect x="8.568" y="8.092" width="28.56" height=".952" rx=".317" fill="#F2C230"/>'
-    '<path d="M3.491 16.818H14.28V18.246H3.491ZM27.29 16.818H37.128V18.246H27.29ZM13.963 18.088H27.925V18.881H13.963Z" fill="#F2C230"/>'
-    '<rect x="13.645" y="8.568" width=".825" height="9.837" rx=".381" fill="#1A1D1B"/>'
-    '<rect x="26.973" y="8.568" width=".825" height="9.837" rx=".381" fill="#1A1D1B"/>'
-    '<rect x="22.848" y="11.424" width="2.221" height="6.029" rx=".793" fill="#7A4524"/>'
-    '<rect x="17.771" y="16.184" width="9.202" height="1.587" rx=".635" fill="#8C5530"/>'
-    '<path d="M14.28 13.962L16.819 12.852" stroke="#1A1D1B" stroke-width=".5712" stroke-linecap="round"/>'
-    '<circle cx="3.967" cy="19.991" r=".793" fill="#FFE39A"/>'
-    '<rect x="32.368" y="19.674" width="3.491" height="1.587" rx=".317" fill="#F7E7A8"/>'
-    '<path d="M4.125 24.434C4.125 22.213 5.712 20.943 7.775 20.943S11.424 22.213 11.424 24.434ZM27.925 24.434C27.925 22.213 29.512 20.943 31.575 20.943S35.224 22.213 35.224 24.434Z" fill="#1A1D1B"/>'
-    '<circle cx="7.775" cy="24.752" r="2.697" fill="#1A1D1B"/><circle cx="7.775" cy="24.753" r="1.111" fill="#B9C2BC"/>'
-    '<circle cx="31.575" cy="24.752" r="2.697" fill="#1A1D1B"/><circle cx="31.575" cy="24.753" r="1.111" fill="#B9C2BC"/>'
+    '<ellipse cx="29" cy="40.3" rx="24" ry="1.3" fill="#0B1A12" fill-opacity=".14"/>'
+    '<path d="M10 8.8H21.5V33.4H9.6C7.6 33.4 6.4 32.2 6.1 30C5.5 25.4 5.6 19 6.6 14.6C7.2 11.6 8.2 9.6 10 8.8Z" fill="#1E7A3C"/>'
+    '<path d="M10 8.8H21.5V24H5.75C5.8 20.4 6.1 17.2 6.6 14.6C7.2 11.6 8.2 9.6 10 8.8Z" fill="#B9412C"/>'
+    '<path d="M10 8.8H12.4C10.6 11 9.6 14.6 9.3 18.4C9.1 20.4 9.1 22.2 9.2 24H5.75C5.8 20.4 6.1 17.2 6.6 14.6C7.2 11.6 8.2 9.6 10 8.8Z" fill="#962F20"/>'
+    '<path d="M5.75 24H21.5V25.5H5.8Z" fill="#F2C230"/>'
+    '<path d="M7.6 28.2H11.8M7.8 29.8H11.8" stroke="#F2C230" stroke-width=".7" stroke-linecap="round"/>'
+    '<path d="M19.6 8.8H44.4L47.9 22.8C48.2 24 47.6 24.8 46.4 24.8H41.4V33.4H19.6Z" fill="#F2C230"/>'
+    '<path d="M22.4 14C22.4 12 23.6 10.6 25.6 10.6H35.4C37.4 10.6 38.8 12 38.8 14V31.2H22.4Z" fill="#FBF4DC"/>'
+    '<path d="M22.4 14C22.4 12 23.6 10.6 25.6 10.6H35.4C37.4 10.6 38.8 12 38.8 14V31.2H22.4Z" stroke="#DDA516" stroke-width=".6"/>'
+    '<path d="M23.2 16.4C23.2 15.5 23.8 15 24.6 15H25.6C26.5 15 27 15.6 26.9 16.5L26.4 25H23.2Z" fill="#B9412C"/>'
+    '<rect x="23" y="24.4" width="10.6" height="2.4" rx="1" fill="#C9503A"/>'
+    '<path d="M23 26.8H34V31.2H23Z" fill="#F2C230"/>'
+    '<path d="M33.4 10.6V31.2" stroke="#17592C" stroke-width=".8"/>'
+    '<path d="M41 18.2L37.4 15.2" stroke="#1A1D1B" stroke-width=".9" stroke-linecap="round"/>'
+    '<ellipse cx="37" cy="14.9" rx="1.2" ry=".65" transform="rotate(40 37 14.9)" fill="#1A1D1B"/>'
+    '<path d="M42.3 10.4H43.8L46.4 20.6H42.3Z" fill="#BFE3EE"/>'
+    '<path d="M41.4 24.6H47.2C48.7 24.6 49.6 25.7 49.6 27.2V29.4C49.6 30.4 48.8 31.2 47.8 31.2H41.4Z" fill="#1E7A3C"/>'
+    '<rect x="48.3" y="25.5" width="2.2" height="2.6" rx=".8" fill="#FFE39A"/>'
+    '<path d="M9.4 8.8L12.6 4.3C13 3.8 13.6 3.5 14.2 3.5H39.6C42.6 3.5 44.9 5.4 45.5 8.2L45.6 8.8Z" fill="#1E7A3C"/>'
+    '<path d="M9.4 8.8L12.6 4.3C13 3.8 13.6 3.5 14.2 3.5H15.8L12.8 8.8Z" fill="#17592C"/>'
+    '<rect x="8.2" y="8" width="38" height="1.3" rx=".65" fill="#17592C"/>'
+    '<rect x="20" y="31.8" width="22" height="1.8" rx=".9" fill="#1A1D1B"/>'
+    '<path d="M9.3 34.6A6.2 6.2 0 0 1 21.7 34.6" stroke="#17592C" stroke-width="1.5"/>'
+    '<path d="M40.4 33.4C40.8 29.8 43.2 27.6 46.4 27.6C49.6 27.6 52 29.8 52.4 33.2H50.4C50 31 48.4 29.6 46.4 29.6C44.4 29.6 42.8 31.2 42.5 33.4Z" fill="#1E7A3C"/>'
+    '<path d="M46.1 35.4L45 28.6" stroke="#1A1D1B" stroke-width=".9" stroke-linecap="round"/>'
+    '<circle cx="15.5" cy="35.2" r="4.7" fill="#1A1D1B"/>'
+    '<circle cx="15.5" cy="35.2" r="2.4" fill="#F2C230"/>'
+    '<circle cx="15.5" cy="35.2" r=".9" fill="#B9412C"/>'
+    '<circle cx="46.4" cy="35.6" r="4.3" fill="#1A1D1B"/>'
+    '<circle cx="46.4" cy="35.6" r="2.2" fill="#F2C230"/>'
+    '<circle cx="46.4" cy="35.6" r=".8" fill="#B9412C"/>'
 )
 
 
@@ -157,11 +172,11 @@ def build():
                f'<g fill="#d8efe0">{win}</g>'
                f'<path d="M50 -15H58Q68 -12 72 -2H50Z" fill="#d8efe0"/>'
                f'</g></g>')
-    # ── the feeder auto, waiting at station B: the deck's own auto-rickshaw (Figma 788:283,
-    #    "veh/auto", 38 x 28.5), drawn in its colours. It faces left in the deck, so it is
-    #    mirrored here to face the way it drives; scaled 2.5x, wheels on the road at y 11.
+    # ── the feeder auto, waiting at station B: the deck's auto-rickshaw (AUTO_DECK above), at 1.7x,
+    #    in a group with fill none, so its outline-only paths stay open as they are in the deck,
+    #    centred on the lane with its wheels on the road at y 11
     out.append(f'<g class="gl-auto" transform="translate({B[0] + 54} {B[1] - 10})"><g class="gl-auto-in">'
-               f'<g transform="translate(0 11) scale(-2.5 2.5) translate(-19.8 -27.45)">{AUTO_DECK}</g>'
+               f'<g transform="translate(0 11) scale(1.7) translate(-29 -40)" fill="none">{AUTO_DECK}</g>'
                f'</g></g>')
     # ── pins: home, and the college the trip ends at
     pin = 'M0 0C-5 -9 -17 -19 -17 -31A17 17 0 1 1 17 -31C17 -19 5 -9 0 0Z'
