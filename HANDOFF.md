@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 ## Project
 
@@ -1445,6 +1445,8 @@ Last updated: 2026-12-06
       - **False alarm** (`alerts-module.tsx`, `data.ts`): `TicketStatus` gains `false_alarm` (slate). Ticket TKT-0001 (all others renumbered +1, 19 total) is the ES-011 alert: chip "False alarm", severity chips struck through, timeline Reported → Acknowledged → Checked on site → Dismissed as false alarm, and a note "Dismissed as a false alarm: Handheld reading on site: 0 ppm. No leak; the sensor had drifted. All-staff alert withdrawn, recalibration ticket raised. By Deepa Nair, Assistant Engineer at 09:36 AM. Kept on record; can be reopened." Selected, it offers Reopen alert. Other tickets get "Dismiss as false alarm", which needs a written finding (10+ chars). Board stat and filter "False alarm". Tickets now live in state in AlertsModule.
     - **Screens** (1512x982 @2x, saved 2400x1559 webp q86 into `work/ui/iccc/`): recaptured escalation, tickets (ES-011 selected), messages; new **reassign, unsend, false-alarm, withdrawn**. Capture script `cap.js` in the session scratchpad (Playwright; the map's cluster tooltip intercepts clicks, so it dispatches clicks on the sidebar and profile menu).
     - **Pages:** the trailer gets a new section before the outcome, "When someone gets it wrong, there is a way back.", a MacBook slideshow of Reassign / Unsend / False alarm. The full case study gets `#recovery` ("When it goes wrong", "Every mistake has a way back.") after The new dashboard: three features, each with a Why line; Unsend is a two-screen slideshow (Sender / Everyone else). Index row added in `INDEX` (`build_work.py`). Escalation and tickets alt texts and tab captions updated.
+
+151. **A profile of the user for other Claude chats, written outside the repo (2026-12-07).** No site change. The user asked for a write-up of their work and personality to give Claude, to help answer questions like "what kind of designer are you". Saved at `D:\Submissions\CV\About Rutujeet - context for Claude.md` (kept out of the repo, which deploys publicly). Built from the resume, the site copy, the cover letters in that folder, this file and saved memory. It lists open points to confirm: ULS "System" vs "Services", and details of the older projects (DriveBuddy, Maison ;TJRS, Netflix community section).
 
 ## In progress / not yet confirmed
 
