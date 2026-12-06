@@ -307,7 +307,8 @@
   function fit(st) {
     var inner = st.firstElementChild, w = parseFloat(st.getAttribute('data-w'));
     var min = parseFloat(st.getAttribute('data-min')) || 0;
-    var s = Math.min(1, st.clientWidth / w), pan = s < min;
+    /* in the zoom viewer a screen may grow past its design size */
+    var s = Math.min(st.closest('.lb') ? 4 : 1, st.clientWidth / w), pan = s < min;
     if (pan) s = min;
     inner.style.width = w + 'px';
     inner.style.transform = 'scale(' + s + ')';
@@ -524,4 +525,176 @@
     if (e.pointerType === 'mouse' && e.clientY < 90 && wrap.classList.contains('hid')) show();
   }, { passive: true });
   wrap.addEventListener('focusin', show);
+})();
+
+/* ── ZOOM · every product screen opens full screen ───────────────────
+   Screenshots (ICCC, Canva's Orb steps), the phone screens (Green Lane) and dense diagrams
+   (.cs-zoom) open in a dark full-screen viewer on a click or tap, fitted to the screen and
+   scaled up if they are small; a click on the picture then shows it at full resolution (at
+   most 3x the fitted size, for phones) to pan around, and another fits it again. A slideshow opens the screen it is showing.
+   The rebuilt, working UIs (ULS phones and dashboard, Canva's editor: .stage) get a corner
+   button instead, since a click inside them is a click on the UI. The UI itself moves into the
+   viewer, still working, at a larger scale, and goes back when it closes.
+   Closes with the X, Esc, a click on the dark space, or the browser's back button. */
+(function zoom() {
+  var deck = document.querySelector('.deck');
+  if (!deck || !window.HTMLDialogElement) return;
+  var touch = window.matchMedia('(hover: none)').matches;
+  var X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var EXPAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+  var lb = document.createElement('dialog');
+  lb.className = 'lb';
+  lb.setAttribute('aria-label', 'Full size view');
+  lb.innerHTML = '<div class="lb-bar"><p class="lb-hint"></p>' +
+    '<button type="button" class="lb-x" aria-label="Close">' + X + '</button></div>' +
+    '<div class="lb-view" data-lenis-prevent><img alt=""><div class="lb-live"></div></div>';
+  document.body.appendChild(lb);
+  var view = lb.querySelector('.lb-view'), pic = view.querySelector('img'), live = view.querySelector('.lb-live');
+  var hint = lb.querySelector('.lb-hint'), pushed = false, moved = null;
+
+  /* the picture fits the space; small ones are scaled up to fill it (at most 2.5x) */
+  function fitPic() {
+    if (lb.classList.contains('zoomed') || !pic.naturalWidth) return;
+    var cs = getComputedStyle(view);
+    var aw = view.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var ah = view.clientHeight - parseFloat(cs.paddingBottom) - parseFloat(cs.paddingTop);
+    var k = Math.min(aw / pic.naturalWidth, ah / pic.naturalHeight, 2.5);
+    pic.style.width = Math.round(pic.naturalWidth * k) + 'px';
+    pic.style.height = Math.round(pic.naturalHeight * k) + 'px';
+    /* already shown at full resolution: no zoom step to offer */
+    lb.classList.toggle('fixed', k >= 0.98);
+    if (!moved) hint.textContent = k >= 0.98 ? 'Shown at full size' : (touch ? 'Tap the screen to zoom in, tap again to fit' : 'Click the screen to zoom in, click again to fit');
+  }
+  /* a working UI: as large as the screen allows, and at least 1.5x its size on the page;
+     taller than the screen, the viewer scrolls */
+  function fitLive() {
+    if (!moved) return;
+    var cs = getComputedStyle(view);
+    var aw = view.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var ah = view.clientHeight - parseFloat(cs.paddingBottom) - parseFloat(cs.paddingTop);
+    var w = Math.min(aw, Math.max(ah / moved.ratio, moved.w * 1.5));
+    moved.el.style.width = Math.floor(w) + 'px';
+    if (window.FIT_STAGES) window.FIT_STAGES();
+  }
+
+  function show() {
+    lb.showModal();
+    view.scrollTo(0, 0);
+    if (window.LENIS) window.LENIS.stop();
+    document.documentElement.classList.add('lb-open');
+    history.pushState({ lb: 1 }, '');
+    pushed = true;
+  }
+  function openPic(src, alt) {
+    lb.classList.remove('zoomed', 'live', 'fixed');
+    pic.style.width = pic.style.height = '';
+    pic.alt = alt || '';
+    pic.onload = fitPic;
+    pic.src = src;
+    hint.textContent = '';
+    show();
+    if (pic.complete) fitPic();
+  }
+  function openLive(dev) {
+    var r = dev.getBoundingClientRect();
+    var hold = document.createElement('div');
+    hold.className = 'lb-hold';
+    hold.style.height = r.height + 'px';
+    dev.parentNode.insertBefore(hold, dev);
+    moved = { el: dev, hold: hold, ratio: r.height / r.width, w: r.width, style: dev.getAttribute('style') };
+    live.appendChild(dev);
+    lb.classList.remove('zoomed', 'fixed');
+    lb.classList.add('live');
+    pic.removeAttribute('src');
+    hint.textContent = 'This screen works: ' + (touch ? 'tap' : 'click') + ' around inside it';
+    show();
+    fitLive();
+  }
+  function closed() {
+    if (moved) {
+      var m = moved; moved = null;
+      if (m.style === null) m.el.removeAttribute('style'); else m.el.setAttribute('style', m.style);
+      m.hold.parentNode.replaceChild(m.el, m.hold);
+      if (window.FIT_STAGES) window.FIT_STAGES();
+    }
+    if (window.LENIS) window.LENIS.start();
+    document.documentElement.classList.remove('lb-open');
+    if (pushed) { pushed = false; history.back(); }
+  }
+  lb.addEventListener('close', closed);
+  lb.querySelector('.lb-x').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === view || e.target === live) lb.close(); });
+  pic.addEventListener('click', function (e) {
+    if (lb.classList.contains('fixed')) return;
+    var r = pic.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    lb.classList.toggle('zoomed');
+    if (lb.classList.contains('zoomed')) {
+      /* full resolution, or 3x the fitted size on a small screen where full resolution would
+         be far too much; the spot that was clicked stays under the pointer */
+      var zw = Math.min(pic.naturalWidth, r.width * 3), zh = zw * pic.naturalHeight / pic.naturalWidth;
+      pic.style.width = Math.round(zw) + 'px';
+      pic.style.height = Math.round(zh) + 'px';
+      view.scrollTo(fx * zw - view.clientWidth / 2, fy * zh - view.clientHeight / 2);
+    } else { view.scrollTo(0, 0); fitPic(); }
+  });
+  window.addEventListener('resize', function () { if (lb.open) { fitPic(); fitLive(); } });
+  window.addEventListener('popstate', function () { if (lb.open) { pushed = false; lb.close(); } });
+
+  /* what opens: each target's box ("host") gets the cursor label, a corner button, and
+     (for pictures) the click itself */
+  var hosts = [];
+  function host(el, open, whole) {
+    var h = el.closest('.mac, .iph') || el;
+    /* a bare picture cannot hold the button: it gets a box of its own */
+    if (h.tagName === 'IMG') {
+      var w = document.createElement('span');
+      w.className = 'zwrap';
+      h.parentNode.insertBefore(w, h);
+      w.appendChild(h);
+      h = w;
+    }
+    if (h._zoom) return;
+    h._zoom = open;
+    if (getComputedStyle(h).position === 'static') h.style.position = 'relative';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'zm' + (whole ? '' : ' zm-on');
+    b.setAttribute('aria-label', whole ? 'View this screen full size' : 'Open this working screen full size');
+    b.innerHTML = EXPAND;
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); });
+    h.appendChild(b);
+    if (whole) {
+      h.classList.add('zoomable');
+      h.setAttribute('data-cursor', 'Zoom');
+      if (window.cursorBind) window.cursorBind(h);
+      var x0 = 0, y0 = 0;
+      h.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+      h.addEventListener('click', function (e) {
+        if (e.target.closest('button, a:not(.cs-zoom a)')) return;
+        if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 10) return;   // a swipe, not a tap
+        e.preventDefault(); open();
+      });
+    }
+    hosts.push(h);
+  }
+  /* screenshots and phone screens; a slideshow opens whichever screen is showing */
+  [].forEach.call(deck.querySelectorAll('img.shot, .iph-screen > img, .cv-steps-view > img'), function (im) {
+    if (im.closest('.stage')) return;
+    var show = im.closest('.t-slides-view, .cv-steps-view');
+    host(show || im, function () {
+      var cur = show ? (show.querySelector(':scope > img.on') || im) : im;
+      openPic(cur.currentSrc || cur.src, cur.alt);
+    }, true);
+  });
+  /* dense diagrams that link to their full-size file */
+  [].forEach.call(document.querySelectorAll('.cs-zoom a[href]'), function (a) {
+    a.removeAttribute('target');
+    var im = a.querySelector('img');
+    host(a, function () { openPic(a.getAttribute('href'), im ? im.alt : ''); }, true);
+  });
+  /* the working UIs */
+  [].forEach.call(deck.querySelectorAll('.stage[data-w]'), function (st) {
+    var dev = st.closest('.mac, .iph') || st;
+    host(dev, function () { openLive(dev); }, false);
+  });
 })();

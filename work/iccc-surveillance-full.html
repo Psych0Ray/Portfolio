@@ -72,6 +72,7 @@
       <li><a href="#ia" data-target="ia">Information architecture</a></li>
       <li><a href="#new" data-target="new">The new dashboard</a></li>
       <li><a href="#film" data-target="film">The prototype</a></li>
+      <li><a href="#recovery" data-target="recovery">When it goes wrong</a></li>
     </ol>
     <p>Wrap-up</p>
     <ol>
@@ -422,7 +423,7 @@
         <div class="mac"><div class="mac-lid"><div class="mac-screen"><div class="t-slides-view" aria-live="polite">
         <img class="shot on" src="ui/iccc/summary.webp" width="2400" height="1559" alt="Alert summary: total, active, faulty, critical, acknowledged and offline counts, then a card per domain" loading="lazy" decoding="async">
         <img class="shot" src="ui/iccc/list.webp" width="2400" height="1559" alt="The alert list: filters, bulk actions, and one row per alert with an expanded row showing its procedure and event log" loading="lazy" decoding="async">
-        <img class="shot" src="ui/iccc/escalation.webp" width="2400" height="1559" alt="The Escalation tab: a board of escalated alerts, each with its timeline, assignee and Ping and Escalate buttons" loading="lazy" decoding="async">
+        <img class="shot" src="ui/iccc/escalation.webp" width="2400" height="1559" alt="The Escalation tab: a board of escalated alerts, each with its timeline and assignee, the first one closed as a false alarm" loading="lazy" decoding="async">
         </div></div></div><div class="mac-base"></div></div>
         <div class="t-slides-nav">
           <button type="button" class="t-slides-arrow bwd" data-dir="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -432,7 +433,7 @@
       <div class="t-slides-tabs" role="group" aria-label="Choose a screen">
         <button type="button" aria-pressed="true"><i aria-hidden="true"></i><b>Summary</b><span>Counts per domain. The old trend graphs moved out of the way.</span></button>
         <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Alert list</b><span>Fault type and severity on every row; the rest folds into a dropdown.</span></button>
-        <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Escalation</b><span>Every open ticket at every level. Ping the device or escalate from the card.</span></button>
+        <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Escalation</b><span>Every ticket at every level, false alarms included. Ping the device or escalate from the card.</span></button>
       </div>
     </div>
   </div>
@@ -440,10 +441,10 @@
   <div class="t-feat">
     <div class="t-text">
       <h3 class="t-h3">Tickets for the field supervisor</h3>
-      <p class="t-p">Pick a ticket, pick an agent, and it is assigned. The engineer&rsquo;s analysis is right there on the ticket.</p>
+      <p class="t-p">Pick a ticket, pick an agent, and it is assigned. The engineer&rsquo;s analysis is right there on the ticket, and the list shows who is free and how much each already holds.</p>
       <p class="cs-dec"><b>Why:</b> resolving field tasks is the supervisor&rsquo;s most frequent job, so it gets a screen of its own.</p>
     </div>
-    <div class="t-media screen"><div class="mac"><div class="mac-lid"><div class="mac-screen"><img class="shot" src="ui/iccc/tickets.webp" width="2400" height="1559" alt="Work Tickets for the field supervisor: a toxic gas alert ticket with its details and an Assign Task list of engineers" loading="lazy" decoding="async"></div></div><div class="mac-base"></div></div></div>
+    <div class="t-media screen"><div class="mac"><div class="mac-lid"><div class="mac-screen"><img class="shot" src="ui/iccc/tickets.webp" width="2400" height="1559" alt="Work Tickets for the field supervisor: a sensor recalibration ticket with its details, and an Assign Task list showing whether each engineer is free and how many tickets they hold" loading="lazy" decoding="async"></div></div><div class="mac-base"></div></div></div>
   </div>
 
   <div class="t-feat">
@@ -477,6 +478,56 @@
   <ol class="vp-ch" aria-label="Chapters"><li><button type="button" data-t="0"><span>0:00</span>Live map</button></li><li><button type="button" data-t="12"><span>0:12</span>Device card</button></li><li><button type="button" data-t="28"><span>0:28</span>Active alerts</button></li><li><button type="button" data-t="80"><span>1:20</span>Device health</button></li><li><button type="button" data-t="100"><span>1:40</span>Alert list</button></li><li><button type="button" data-t="144"><span>2:24</span>Work tickets</button></li><li><button type="button" data-t="164"><span>2:44</span>Escalation chat</button></li><li><button type="button" data-t="192"><span>3:12</span>Ticket progress</button></li></ol>
 </figure>
     </div>
+  </div>
+</section>
+
+<section class="t-sec" id="recovery" aria-labelledby="cs-recovery">
+  <div class="t-text">
+    <p class="cs-label">When it goes wrong</p>
+    <h2 class="t-h" id="cs-recovery">Every mistake has <em>a way back.</em></h2>
+    <p class="t-p">On WhatsApp a wrong message is deleted and a wrong hand-off is fixed with a phone call, so neither leaves a trace. We looked for the moments an operator or supervisor is most likely to get something wrong, and gave each a way to undo it that still keeps the record.</p>
+  </div>
+
+  <div class="t-feat">
+    <div class="t-text">
+      <h3 class="t-h3">Reassign a ticket</h3>
+      <p class="t-p">The engineer is not answering, or the job needs another skill. The supervisor picks someone else and a reason. The list shows who is free and how many tickets each already holds, the current assignee cannot be picked again, and the button stays off until both are chosen. For a few seconds after, it can be undone.</p>
+      <p class="cs-dec"><b>Why:</b> a ticket stuck with someone who is not coming is the slowest failure, and nobody sees it. The ticket now says who had it and why it moved.</p>
+    </div>
+    <div class="t-media screen"><div class="mac"><div class="mac-lid"><div class="mac-screen"><img class="shot" src="ui/iccc/reassign.webp" width="2400" height="1559" alt="Reassigning ticket CAM-014 from Ankit Desai: each engineer shows whether they are free and how many tickets they hold, Not reachable is picked as the reason, and the button reads Reassign to Priya" loading="lazy" decoding="async"></div></div><div class="mac-base"></div></div></div>
+  </div>
+
+  <div class="t-feat">
+    <div class="t-text">
+      <h3 class="t-h3">Unsend a message</h3>
+      <p class="t-p">If nobody has opened it yet, it is simply removed. Once someone has seen it, it cannot be unseen: the dialog says who saw it, asks for a reason and what people should do now, and everyone gets a notice in its place. An emergency withdrawn as a false alarm reads as an all clear.</p>
+      <p class="cs-dec"><b>Why:</b> people act on an emergency broadcast the moment they read it. Deleting it quietly would leave them acting on an alarm that is over.</p>
+    </div>
+    <div class="t-slides" data-slides>
+      <div class="t-slides-stage">
+        <div class="mac"><div class="mac-lid"><div class="mac-screen"><div class="t-slides-view" aria-live="polite">
+        <img class="shot on" src="ui/iccc/unsend.webp" width="2400" height="1559" alt="Unsend dialog over the all-staff toxic gas alert: seen by 5 of 6 people, so it will be withdrawn with a notice; the reason is False alarm and the note tells staff to stand down" loading="lazy" decoding="async">
+        <img class="shot" src="ui/iccc/withdrawn.webp" width="2400" height="1559" alt="The supervisor's All Staff channel after the alert was withdrawn: a green All clear notice saying False alarm, stand down, with the original kept behind Show original" loading="lazy" decoding="async">
+        </div></div></div><div class="mac-base"></div></div>
+        <div class="t-slides-nav">
+        <button type="button" class="t-slides-arrow bwd" data-dir="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <button type="button" class="t-slides-arrow fwd" data-dir="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+      </div>
+      </div>
+      <div class="t-slides-tabs" role="group" aria-label="Choose a screen">
+        <button type="button" aria-pressed="true"><i aria-hidden="true"></i><b>Sender</b><span>Seen by 5 of 6, so it is withdrawn with a reason, not deleted.</span></button>
+        <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Everyone else</b><span>An all clear in its place. The original is kept behind Show original.</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="t-feat">
+    <div class="t-text">
+      <h3 class="t-h3">Dismiss a false alarm</h3>
+      <p class="t-p">The toxic gas alert at Env Sensor #11 was checked on site: the handheld reading was 0 ppm, so there was no leak and the sensor had drifted. The engineer dismissed it as a false alarm. It cannot be dismissed without saying what the check found; the ticket stays on the board with that finding and who dismissed it, and it can be reopened if the alarm comes back.</p>
+      <p class="cs-dec"><b>Why:</b> a false alarm that is just deleted looks like a missed one later. Kept with its finding, it also shows which sensors keep crying wolf.</p>
+    </div>
+    <div class="t-media screen"><div class="mac"><div class="mac-lid"><div class="mac-screen"><img class="shot" src="ui/iccc/false-alarm.webp" width="2400" height="1559" alt="The Escalation board with TKT-0001 open: a toxic gas alert marked False alarm, its timeline ending in Dismissed as false alarm, the site check's finding, who dismissed it, and a Reopen alert button" loading="lazy" decoding="async"></div></div><div class="mac-base"></div></div></div>
   </div>
 </section>
 

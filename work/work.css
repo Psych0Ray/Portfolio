@@ -414,7 +414,7 @@ body:has(.stage:hover,.vp-bar:hover,.vp-ch:hover) .cursor{visibility:hidden}
 /* ...in an overlay on the same page (full.js). The site's own cursor sits under the overlay,
    so the system cursor comes back inside it. */
 .lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;
-  background:rgba(12,12,16,.94);color:#fff;overflow:hidden}
+  background:rgba(10,10,14,.97);color:#fff;overflow:hidden}
 .lb::backdrop{background:transparent}
 .lb[open]{display:flex;flex-direction:column}
 .lb,.lb *{cursor:default}
@@ -424,9 +424,36 @@ body:has(.stage:hover,.vp-bar:hover,.vp-ch:hover) .cursor{visibility:hidden}
 .lb-x:hover{transform:scale(1.06)}
 .lb-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .lb-view{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;padding:0 24px 24px}
-.lb-view img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;background:#fff;cursor:zoom-in}
+.lb-view img{display:block;max-width:none;max-height:none;border-radius:8px;background:#fff;cursor:zoom-in;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 80px rgba(0,0,0,.5)}
+.lb.fixed .lb-view img{cursor:default}
 .lb.zoomed .lb-view{place-items:start}
-.lb.zoomed .lb-view img{max-width:none;max-height:none;width:auto;cursor:zoom-out}
+.lb.zoomed .lb-view img{cursor:zoom-out;border-radius:0}
+.lb.live .lb-view img{display:none}
+.lb-live{display:none}
+.lb.live .lb-live{display:block;margin:auto}
+.lb.live .lb-view{place-items:start center}
+.lb-live button,.lb-live a,.lb-live input,.lb-live [role=button]{cursor:pointer}
+.lb-live > .mac,.lb-live > .iph{margin:0 auto;max-width:none}
+.lb-live .zm{display:none}
+
+/* the way into the viewer: the screen itself (zoom-in cursor, "Zoom" label) and a round
+   button in its corner; a working UI has only the button. On touch screens the button always
+   shows, since nothing hovers there. */
+.zwrap{display:block;width:100%;position:relative}
+.zoomable{cursor:zoom-in}
+.zm{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;padding:0;
+  display:grid;place-items:center;background:#fff;color:#111116;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.28);opacity:0;transform:scale(.9);transition:opacity .2s ease,transform .2s ease;
+}
+.zm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.zm-on,.zoomable:hover > .zm,.zm:focus-visible{opacity:1;transform:none}
+.zm:hover{transform:scale(1.08)}
+/* on a device it sits on the frame's top corner, off the screen, so it never covers the UI */
+.mac > .zm{top:-16px;right:calc(6.4cqw - 16px)}
+.iph > .zm{top:-12px;right:-12px}
+.cs-zoom a > .zm{display:none}
+@media (hover:none){.zm{opacity:1;transform:none;width:36px;height:36px}}
 @media (max-width:900px){.lb-bar{padding:10px 10px 10px 16px}.lb-hint{font-size:13px}.lb-view{padding:0 10px 10px}}
 
 /* the numbered breakdowns under the swim lane, numbered as the diagram marks them */

@@ -60,8 +60,8 @@
     <div class="t-slides-stage">
       <div class="mac"><div class="mac-lid"><div class="mac-screen"><div class="t-slides-view" aria-live="polite">
       <img class="shot on" src="ui/iccc/panel.webp" width="2400" height="1559" alt="The map with the Active Alerts panel and an AI Overview open on the right" loading="lazy" decoding="async">
-      <img class="shot" src="ui/iccc/escalation.webp" width="2400" height="1559" alt="The Escalation tab: a board of escalated alerts, each with its timeline, assignee and Ping and Escalate buttons" loading="lazy" decoding="async">
-      <img class="shot" src="ui/iccc/tickets.webp" width="2400" height="1559" alt="Work Tickets for the field supervisor: a toxic gas alert ticket with its details and an Assign Task list of engineers" loading="lazy" decoding="async">
+      <img class="shot" src="ui/iccc/escalation.webp" width="2400" height="1559" alt="The Escalation tab: a board of escalated alerts, each with its timeline and assignee, the first one closed as a false alarm" loading="lazy" decoding="async">
+      <img class="shot" src="ui/iccc/tickets.webp" width="2400" height="1559" alt="Work Tickets for the field supervisor: a sensor recalibration ticket with its details, and an Assign Task list showing whether each engineer is free and how many tickets they hold" loading="lazy" decoding="async">
       <img class="shot" src="ui/iccc/messages.webp" width="2400" height="1559" alt="Messages: an All Staff broadcast channel with emergency notices, and conversations with field staff" loading="lazy" decoding="async">
       </div></div></div><div class="mac-base"></div></div>
       <div class="t-slides-nav">
@@ -71,9 +71,34 @@
     </div>
     <div class="t-slides-tabs" role="group" aria-label="Choose a screen">
       <button type="button" aria-pressed="true"><i aria-hidden="true"></i><b>Side panel</b><span>Every active alert beside the map, with an AI overview of repeat failures.</span></button>
-      <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Escalation</b><span>Every open alert at every level, with Ping and Escalate on the card.</span></button>
+      <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Escalation</b><span>Every alert at every level, false alarms included, with Ping and Escalate on the card.</span></button>
       <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Tickets</b><span>The field supervisor picks a ticket, picks an agent, and it is assigned.</span></button>
       <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Messages</b><span>Linked to the device they are about, with one broadcast for emergencies.</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="t-sec" aria-labelledby="ic-err">
+  <div class="t-text">
+    <h2 class="t-h" id="ic-err">When someone gets it wrong, <em>there is a way back.</em></h2>
+    <p class="t-p">A control room moves fast, so mistakes happen: the wrong person sent, a message sent too soon, an alarm that was never real. Each can now be undone, and none of them vanishes from the record.</p>
+  </div>
+  <div class="t-slides" data-slides>
+    <div class="t-slides-stage">
+      <div class="mac"><div class="mac-lid"><div class="mac-screen"><div class="t-slides-view" aria-live="polite">
+      <img class="shot on" src="ui/iccc/reassign.webp" width="2400" height="1559" alt="Reassigning ticket CAM-014 from Ankit Desai: each engineer shows whether they are free and how many tickets they hold, Not reachable is picked as the reason, and the button reads Reassign to Priya" loading="lazy" decoding="async">
+      <img class="shot" src="ui/iccc/unsend.webp" width="2400" height="1559" alt="Unsend dialog over the all-staff toxic gas alert: seen by 5 of 6 people, so it will be withdrawn with a notice; the reason is False alarm and the note tells staff to stand down" loading="lazy" decoding="async">
+      <img class="shot" src="ui/iccc/false-alarm.webp" width="2400" height="1559" alt="The Escalation board with TKT-0001 open: a toxic gas alert marked False alarm, its timeline ending in Dismissed as false alarm, the site check's finding, who dismissed it, and a Reopen alert button" loading="lazy" decoding="async">
+      </div></div></div><div class="mac-base"></div></div>
+      <div class="t-slides-nav">
+        <button type="button" class="t-slides-arrow bwd" data-dir="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <button type="button" class="t-slides-arrow fwd" data-dir="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+      </div>
+    </div>
+    <div class="t-slides-tabs" role="group" aria-label="Choose a screen">
+      <button type="button" aria-pressed="true"><i aria-hidden="true"></i><b>Reassign</b><span>Move a ticket to someone else. Pick who and why; the list shows who is free.</span></button>
+      <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Unsend</b><span>If people have already seen it, they get a withdrawal notice with the reason.</span></button>
+      <button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>False alarm</b><span>Checked on site, it was not real. It is closed with the finding, never deleted.</span></button>
     </div>
   </div>
 </section>

@@ -58,10 +58,13 @@ function glideTo(target){
     gsap.to(dot,{scale:1,duration:.2,overwrite:true});
   }
 
-  document.querySelectorAll('[data-cursor]').forEach(function(el){
+  /* also used by work.js for things it marks zoomable after load */
+  window.cursorBind = function(el){
+    if (el._cur) return; el._cur = true;
     el.addEventListener('mouseenter', function(){ tagIn(el.getAttribute('data-cursor')); });
     el.addEventListener('mouseleave', function(){ tagOut(); });
-  });
+  };
+  document.querySelectorAll('[data-cursor]').forEach(window.cursorBind);
   document.querySelectorAll('a:not([data-cursor]), button').forEach(function(el){
     el.addEventListener('mouseenter', function(){ gsap.to(dot,{scale:1.9,duration:.2,overwrite:true}); });
     el.addEventListener('mouseleave', function(){ gsap.to(dot,{scale:1,duration:.2,overwrite:true}); });
