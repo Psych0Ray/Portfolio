@@ -548,6 +548,64 @@ def page(p, nxt):
     return out + FOOT.replace('<!--UI-->', libs)
 
 
+# ── sharp pictures ─────────────────────────────────────────────────────
+# A browser shrinking a 2,500px diagram into a 1,000px column on the fly smears its small text;
+# the same picture shrunk beforehand with a proper filter stays crisp. So every large picture
+# gets copies at these widths (<name>-<w>w.webp beside it, made once, remade when the original
+# changes) and a srcset/sizes pair, and the browser fetches the one closest to what it draws.
+# How wide each picture is drawn comes from tools/img_sizes.json (tools/measure_imgs.js).
+# The src stays the original, which is what the zoom viewers open.
+import json, math
+LADDER = (480, 720, 960, 1280, 1600, 2000, 2400)
+SIZES = os.path.join(ROOT, 'tools', 'img_sizes.json')
+
+
+def variant(rel, w):
+    src = os.path.join(ROOT, 'work', rel)
+    stem = os.path.splitext(rel)[0]
+    out_rel = f'{stem}-{w}w.webp'
+    out = os.path.join(ROOT, 'work', out_rel)
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
+        im = Image.open(src)
+        im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+        h = round(im.size[1] * w / im.size[0])
+        im.resize((w, h), Image.LANCZOS).save(out, 'WEBP', quality=90, method=6)
+    return out_rel
+
+
+def responsive(markup):
+    if not os.path.exists(SIZES):
+        return markup
+    with open(SIZES, encoding='utf-8') as f:
+        drawn = json.load(f)
+
+    def fix(m):
+        tag = m.group(0)
+        src = re.search(r'\ssrc="([^"]+)"', tag)
+        if 'srcset=' in tag or not src:
+            return tag
+        rel = src.group(1)
+        d = drawn.get(rel)
+        path = os.path.join(ROOT, 'work', rel)
+        if not d or rel.startswith(('http', 'data:', '/', '..')) or not os.path.exists(path):
+            return tag
+        W = Image.open(path).size[0]
+        phone = max(d.get('390', 0) / 390, d.get('900', 0) / 900)
+        desk = max(d.get(k, 0) / int(k) for k in ('1024', '1440', '1920'))
+        cap = max(d.get(k, 0) for k in ('1024', '1440', '1920'))
+        if not cap or W < cap * 1.3:       # drawn close to its own size already
+            return tag
+        ws = [w for w in LADDER if w <= W / 1.15]
+        if not ws:
+            return tag
+        srcset = ', '.join(f'{variant(rel, w)} {w}w' for w in ws) + f', {rel} {W}w'
+        sizes = (f'(max-width: 900px) {math.ceil(phone * 100) + 1}vw, '
+                 f'min({cap}px, {math.ceil(desk * 100) + 1}vw)')
+        return tag.replace(src.group(0), f'{src.group(0)} srcset="{srcset}" sizes="{sizes}"', 1)
+
+    return re.sub(r'<img\b[^>]*>', fix, markup)
+
+
 if __name__ == '__main__':
     only = os.environ.get('ONLY')
     PROJECTS.sort(key=lambda p: ORDER.index(p['slug']))
@@ -557,10 +615,10 @@ if __name__ == '__main__':
             continue
         dest = os.path.join(ROOT, 'work', p['slug'] + '.html')
         with open(dest, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(page(p, nxt))
+            f.write(responsive(page(p, nxt)))
         print('wrote', os.path.relpath(dest, ROOT))
         if has_full(p['slug']):
             d2 = os.path.join(ROOT, 'work', p['slug'] + '-full.html')
             with open(d2, 'w', encoding='utf-8', newline='\n') as f2:
-                f2.write(full_page(p, nxt))
+                f2.write(responsive(full_page(p, nxt)))
             print('wrote', os.path.relpath(d2, ROOT), '(written)' if written(p['slug']) else '%d images' % len(full_shots(p['slug'])))

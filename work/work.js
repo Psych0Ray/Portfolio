@@ -683,7 +683,7 @@
     var show = im.closest('.t-slides-view, .cv-steps-view');
     host(show || im, function () {
       var cur = show ? (show.querySelector(':scope > img.on') || im) : im;
-      openPic(cur.currentSrc || cur.src, cur.alt);
+      openPic(cur.src, cur.alt);   // the original, not the smaller copy the page is showing
     }, true);
   });
   /* dense diagrams that link to their full-size file */
