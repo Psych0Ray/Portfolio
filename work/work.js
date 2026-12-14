@@ -474,7 +474,7 @@
 
   // rows, steps and cards: the group deals itself out
   var GROUPS = '.t-rows, .cs-steps, .cs-marks, .cs-method, .cs-attrs, .cs-pairs, .cs-trio, .cs-personas, .cs-people, ' +
-    '.cs-journey, .cs-journey-h, .u-track, .u-trace, .cs-phones, .cs-quotes, .cs-groups, .cs-two, .cv-cap, .cv-steps, .cs-formula, ' +
+    '.cs-journey, .cs-journey-h, .u-track, .u-trace, .u-phones, .cs-phones, .cs-quotes, .cs-groups, .cs-two, .cv-cap, .cv-steps, .cs-formula, ' +
     '.cs-worked, .cs-story, .t-strip, .cs-links, .t-pair';
   q(GROUPS).forEach(function (g) {
     var n = g.children.length;
@@ -595,7 +595,7 @@
     show();
     if (pic.complete) fitPic();
   }
-  function openLive(dev) {
+  function openLive(dev, still) {
     var r = dev.getBoundingClientRect();
     var hold = document.createElement('div');
     hold.className = 'lb-hold';
@@ -606,7 +606,7 @@
     lb.classList.remove('zoomed', 'fixed');
     lb.classList.add('live');
     pic.removeAttribute('src');
-    hint.textContent = 'This screen works: ' + (touch ? 'tap' : 'click') + ' around inside it';
+    hint.textContent = still ? '' : 'This screen works: ' + (touch ? 'tap' : 'click') + ' around inside it';
     show();
     fitLive();
   }
@@ -692,9 +692,10 @@
     var im = a.querySelector('img');
     host(a, function () { openPic(a.getAttribute('href'), im ? im.alt : ''); }, true);
   });
-  /* the working UIs */
+  /* the working UIs; a screen marked data-still is a picture drawn in code, so a tap anywhere
+     on it opens it, like a screenshot, and the viewer does not invite clicking around */
   [].forEach.call(deck.querySelectorAll('.stage[data-w]'), function (st) {
-    var dev = st.closest('.mac, .iph') || st;
-    host(dev, function () { openLive(dev); }, false);
+    var dev = st.closest('.mac, .iph') || st, still = st.hasAttribute('data-still');
+    host(dev, function () { openLive(dev, still); }, still);
   });
 })();

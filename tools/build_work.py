@@ -438,7 +438,8 @@ def full_page(p, nxt):
                 f'<div class="fwrap">{nav}{body}\n</div>\n{end}</div>\n')
         # a drawn cover plays itself, so its project's scripts come along (the others' full
         # pages have no rebuilt UI and load none)
-        ui = ui_scripts(p) + '\n' if p.get('cover_svg') else ''
+        # (and so do a page's phones drawn in code, which need the icons and the stage fitting)
+        ui = ui_scripts(p) + '\n' if (p.get('cover_svg') or 'class="iph"' in text) else ''
         return out + FOOT.replace('<!--UI-->', ui + ('<script src="full.js"></script>' if nav else ''))
     else:
         out += f'''
