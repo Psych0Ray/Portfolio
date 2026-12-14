@@ -474,7 +474,7 @@
 
   // rows, steps and cards: the group deals itself out
   var GROUPS = '.t-rows, .cs-steps, .cs-marks, .cs-method, .cs-attrs, .cs-pairs, .cs-trio, .cs-personas, .cs-people, ' +
-    '.cs-journey, .cs-journey-h, .u-track, .cs-phones, .cs-quotes, .cs-groups, .cs-two, .cv-cap, .cv-steps, .cs-formula, ' +
+    '.cs-journey, .cs-journey-h, .u-track, .u-trace, .cs-phones, .cs-quotes, .cs-groups, .cs-two, .cv-cap, .cv-steps, .cs-formula, ' +
     '.cs-worked, .cs-story, .t-strip, .cs-links, .t-pair';
   q(GROUPS).forEach(function (g) {
     var n = g.children.length;

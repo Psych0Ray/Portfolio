@@ -472,21 +472,28 @@
   <div class="t-text">
     <p class="cs-label">When it fails</p>
     <h2 class="t-h" id="cs-recovery">Every failure has <em>a way back.</em></h2>
-    <p class="t-p">A service recovered well earns more trust than one that never failed. For each thing that can go wrong, we defined how it is caught and what fixes it for next time.</p>
+    <p class="t-p">A service recovered well earns more trust than one that never failed. We ran every failure we found through one recovery framework, TRACE: five steps from the moment something goes wrong to the moment trust is back.</p>
   </div>
+  <ol class="u-trace" aria-label="TRACE, the service recovery framework">
+    <li><b class="l" aria-hidden="true">T</b><h3>Track</h3><p>Catch the failure the moment it happens, from the coordinator, a worker&rsquo;s report or the system itself. Every issue is logged, so nothing stays informal.</p></li>
+    <li><b class="l" aria-hidden="true">R</b><h3>Recognize</h3><p>Name what it costs the worker or the contractor: lost time, income or work, not just a system error.</p></li>
+    <li><b class="l" aria-hidden="true">A</b><h3>Act</h3><p>Fix it now: reassign the job, correct the listing, confirm the dispatch or the attendance.</p></li>
+    <li><b class="l" aria-hidden="true">C</b><h3>Correct</h3><p>Fix the cause inside the system, so it doesn&rsquo;t happen again: better matching, enforced rules, updated profiles.</p></li>
+    <li><b class="l" aria-hidden="true">E</b><h3>Ensure</h3><p>Confirm the job, the payment and the record are right, so the worker can trust the service again.</p></li>
+  </ol>
   <figure class="t-media cs-flat"><img src="full/uls/trust-curve.webp" srcset="full/uls/trust-curve-480w.webp 480w, full/uls/trust-curve-720w.webp 720w, full/uls/trust-curve-960w.webp 960w, full/uls/trust-curve-1280w.webp 1280w, full/uls/trust-curve-1600w.webp 1600w, full/uls/trust-curve.webp 2000w" sizes="(max-width: 900px) 96vw, min(1200px, 77vw)" width="2000" height="769" alt="Worker trust over time: steady, a sharp drop when the service breaks, then ULS steps in and trust rises above where it started" loading="lazy" decoding="async"><figcaption class="t-cap">Worker trust through a failure: recovered well, it ends higher than before.</figcaption></figure>
   <div class="cs-table" tabindex="0" role="region" aria-label="Service recovery">
     <table>
-      <thead><tr><th>What goes wrong</th><th>How it is caught</th><th>Fixed now</th><th>Fixed for good</th></tr></thead>
+      <thead><tr><th>What goes wrong</th><th>Track</th><th>Recognize</th><th>Act</th><th>Correct</th><th>Ensure</th></tr></thead>
       <tbody>
-        <tr><td data-label="What goes wrong">Worker registered wrongly</td><td data-label="How it is caught">Coordinator flags the incomplete profile</td><td data-label="Fixed now">Corrected with the worker on the spot</td><td data-label="Fixed for good">Required fields on the slip and app</td></tr>
-        <tr><td data-label="What goes wrong">Worker not scanned at the naka</td><td data-label="How it is caught">Missing scan at check-in</td><td data-label="Fixed now">Quick card or paper onboarding</td><td data-label="Fixed for good">Scan before entry, every time</td></tr>
-        <tr><td data-label="What goes wrong">Contractor hires off the system</td><td data-label="How it is caught">Hire with no record is flagged</td><td data-label="Fixed now">Redirected through the dashboard</td><td data-label="Fixed for good">Incentives for using it, penalties for not</td></tr>
-        <tr><td data-label="What goes wrong">Worker dropped at dispatch</td><td data-label="How it is caught">Headcount does not match</td><td data-label="Fixed now">Reassigned or regrouped</td><td data-label="Fixed for good">A dispatch confirmation step</td></tr>
-        <tr><td data-label="What goes wrong">Wrong skill for the task</td><td data-label="How it is caught">Reported on site</td><td data-label="Fixed now">Role changed or worker replaced</td><td data-label="Fixed for good">Better skill tagging</td></tr>
-        <tr><td data-label="What goes wrong">Attendance not marked</td><td data-label="How it is caught">Missing log for the day</td><td data-label="Fixed now">Foreman updates it by hand</td><td data-label="Fixed for good">Card check-in linked to wages</td></tr>
-        <tr><td data-label="What goes wrong">Wage changed verbally</td><td data-label="How it is caught">Wage differs from the agreed one</td><td data-label="Fixed now">Agreed wage reinstated</td><td data-label="Fixed for good">Wage terms locked in the system</td></tr>
-        <tr><td data-label="What goes wrong">Payment delayed or missing</td><td data-label="How it is caught">Late payment flagged</td><td data-label="Fixed now">Checked and paid</td><td data-label="Fixed for good">Every payment logged digitally</td></tr>
+        <tr><td data-label="What goes wrong">Worker registered wrongly</td><td data-label="Track">Coordinator flags the incomplete profile</td><td data-label="Recognize">He may miss the day&rsquo;s work</td><td data-label="Act">Profile corrected with him on the spot</td><td data-label="Correct">Required fields on the slip and app</td><td data-label="Ensure">He shows up in the job pool</td></tr>
+        <tr><td data-label="What goes wrong">Worker not scanned at the naka</td><td data-label="Track">Missing scan at check-in</td><td data-label="Recognize">He is left out of the jobs</td><td data-label="Act">Quick card or paper onboarding</td><td data-label="Correct">Scan before entry, every time</td><td data-label="Ensure">He joins the active pool</td></tr>
+        <tr><td data-label="What goes wrong">Contractor hires off the system</td><td data-label="Track">Hire with no record is flagged</td><td data-label="Recognize">Breaks trust in the system</td><td data-label="Act">Hire redirected through the dashboard</td><td data-label="Correct">Incentives for using it, penalties for not</td><td data-label="Ensure">Every hire is on record</td></tr>
+        <tr><td data-label="What goes wrong">Worker dropped at dispatch</td><td data-label="Track">Headcount does not match</td><td data-label="Recognize">He loses a confirmed job</td><td data-label="Act">Reassigned or regrouped</td><td data-label="Correct">A dispatch confirmation step</td><td data-label="Ensure">He reaches the site</td></tr>
+        <tr><td data-label="What goes wrong">Wrong skill for the task</td><td data-label="Track">Reported on site</td><td data-label="Recognize">Costs the worker and the contractor</td><td data-label="Act">Role changed or worker replaced</td><td data-label="Correct">Better skill tagging</td><td data-label="Ensure">Better matches next time</td></tr>
+        <tr><td data-label="What goes wrong">Attendance not marked</td><td data-label="Track">Missing log for the day</td><td data-label="Recognize">His pay is at stake</td><td data-label="Act">Foreman updates it by hand</td><td data-label="Correct">Card check-in linked to wages</td><td data-label="Ensure">Attendance tied to pay</td></tr>
+        <tr><td data-label="What goes wrong">Wage changed verbally</td><td data-label="Track">Wage differs from the agreed one</td><td data-label="Recognize">Trust starts to break</td><td data-label="Act">Agreed wage reinstated</td><td data-label="Correct">Wage terms locked in the system</td><td data-label="Ensure">A clear wage record</td></tr>
+        <tr><td data-label="What goes wrong">Payment delayed or missing</td><td data-label="Track">Late payment flagged</td><td data-label="Recognize">His income stops</td><td data-label="Act">Checked and paid</td><td data-label="Correct">Every payment logged digitally</td><td data-label="Ensure">Payment confirmed on record</td></tr>
       </tbody>
     </table>
   </div>

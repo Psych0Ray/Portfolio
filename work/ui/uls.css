@@ -326,3 +326,19 @@
 /* Lucide icons take the text colour (currentColor): set the ones that sit on a coloured tile */
 .uw-row .tile{color:#fff}
 .uf-site > .ico:first-child{color:#f5b301}
+
+/* ── TRACE, the service recovery framework (deck: "Service Recovery Framework") ──
+   five steps that spell the name across on a wide screen, and stack on a phone */
+.u-trace{list-style:none;grid-column:4 / -1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fcs .u-trace{grid-column:1 / -1}
+.u-trace li{background:var(--d-card);border:1px solid var(--d-line);border-radius:var(--d-r);padding:22px 20px 24px}
+.u-trace .l{display:block;font-family:var(--d-head);font-size:56px;line-height:1;font-weight:900;letter-spacing:-.02em;color:var(--d-accent)}
+.u-trace h3{margin-top:18px;font-family:var(--d-head);font-size:19px;line-height:1.25;font-weight:700;color:var(--d-fg)}
+.u-trace p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--d-dim)}
+@media (max-width:1180px){
+  .u-trace{grid-template-columns:minmax(0,1fr)}
+  .u-trace li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;padding:18px 20px}
+  .u-trace .l{grid-row:span 2;font-size:44px}
+  .u-trace h3{margin-top:2px}
+  .u-trace p{margin-top:4px}
+}

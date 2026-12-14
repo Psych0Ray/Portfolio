@@ -1456,6 +1456,8 @@ Last updated: 2026-12-15
     - **Zoom:** the screenshot viewer in `work/work.js` now opens `cur.src` (the original) instead of `currentSrc` (the smaller copy shown); `.cs-zoom` diagrams already open their `href`. An impeccable `broken-image` false positive on the lightbox's empty `<img>` (filled by `openPic` before showing) is ignored for `work/work.js` only.
     - Verified: 1440@1x loads empathy-1280w, 1440@1.5x 2000w, 390@3x 1280w; ICCC zoom opens `ui/iccc/map.webp`; all 8 pages at 1440 and 390: no errors, no 404s, no broken images, no overflow.
 
+154. **ULS: TRACE, the service recovery framework, back on the full case study (2026-12-15).** The user: "the explanation for TRACE framework has completely disappeared". It was never in the written page: it lived in the deck (`D:\Submissions\Service\ServiceDesign grp 8 Re submit.pdf`, "Service Recovery Framework": Track, Recognize, Act, Correct, Ensure) and in the old slide-image version, and the written page kept only a 4-column table without naming it. Now "When it fails" names TRACE in its lead, explains the five steps (`ol.u-trace`, styles at the end of `work/ui/uls.css`: five cards spelling TRACE across on wide screens, stacked rows at 1180px and below; added to REVEAL `GROUPS` in `work/work.js`), and the table's columns are the five steps, with the deck's Recognize and Ensure filled in for the same 8 failures (the deck has 10; replacement-without-record and safety were already cut).
+
 ## In progress / not yet confirmed
 
 - **Item 150 (zoom everywhere; ICCC reassign / unsend / false alarm) needs the user's eye on the live site.** Likely asks: wording of the new sections, whether the corner zoom badge should show without hover, and whether the trailer section is too long for a trailer.
