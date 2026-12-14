@@ -51,15 +51,6 @@
 /* the device frame the deck puts every mobile screen in */
 .u-phone{width:398px;height:744px;border:10px solid #6b6b6b;border-radius:20px;background:#f5f5f5;overflow:hidden;
   display:flex;flex-direction:column;box-shadow:0 2px 20px rgba(0,0,0,.08);position:relative}
-/* inside the site's iPhone (work.css DEVICES) the deck's grey frame goes: the phone is the frame,
-   and the screen takes an iPhone's proportions */
-.iph .u-phone{border:0;border-radius:0;box-shadow:none;height:850px}
-/* an iPhone's status area is taller than the deck's: the Dynamic Island sits in it, clear of the
-   app. The worker app's own bar grows to it; the foreman console, which has none, gets a plain one */
-.iph .uw-status{height:50px;padding-top:4px;background:#f5f5f5;color:#111}   /* the status area is the app's own light ground, like the foreman console */
-.iph .uw-status .bars i{background:#111}
-.iph .uw-status .bars i:nth-child(4){background:rgba(17,17,17,.25)}
-.iph #uf::before{content:"";display:block;flex:none;height:50px}
 
 /* ── WORKER HOME ── */
 .uw-status{height:29px;flex:none;background:#111;display:flex;align-items:center;justify-content:space-between;padding:0 17.5px 0 23.5px;
@@ -361,18 +352,18 @@
   .u-phones figcaption{margin-top:12px;font-size:14px}
 }
 
-.up{width:402px;height:874px;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#f5f5f5;font-size:15px;line-height:1.4}
-.up .lc{display:block;flex:none;stroke-width:1.9}
-.up .i14{width:14px;height:14px}.up .i16{width:16px;height:16px}.up .i18{width:18px;height:18px}
-.up .i20{width:20px;height:20px}.up .i22{width:22px;height:22px}.up .i24{width:24px;height:24px}
-.up .i19{width:19px;height:19px}.up .i21{width:21px;height:21px}.up .i30{width:30px;height:30px}.up .i34{width:34px;height:34px}
+.uph{width:402px;height:874px;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#f5f5f5;font-size:15px;line-height:1.4}
+.uph .lc{display:block;flex:none;stroke-width:1.9}
+.uph .i14{width:14px;height:14px}.uph .i16{width:16px;height:16px}.uph .i18{width:18px;height:18px}
+.uph .i20{width:20px;height:20px}.uph .i22{width:22px;height:22px}.uph .i24{width:24px;height:24px}
+.uph .i19{width:19px;height:19px}.uph .i21{width:21px;height:21px}.uph .i30{width:30px;height:30px}.uph .i34{width:34px;height:34px}
 /* status bar: time and the signal, wi-fi and battery either side of the island */
 .up-sb{flex:none;height:50px;margin-bottom:4px;display:grid;grid-template-columns:1fr 126px 1fr;align-items:center;position:relative;z-index:2}
 .up-sb span{justify-self:center;font-size:16.5px;font-weight:600;letter-spacing:-.2px;padding-left:6px}
 .up-sb .r{width:72px;height:13px;padding:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 13' fill='%23111'%3E%3Crect x='0' y='8.5' width='3.2' height='4.5' rx='1'/%3E%3Crect x='4.7' y='6' width='3.2' height='7' rx='1'/%3E%3Crect x='9.4' y='3.5' width='3.2' height='9.5' rx='1'/%3E%3Crect x='14.1' y='1' width='3.2' height='12' rx='1'/%3E%3Cpath d='M30 12.6l-2.4-2.4a3.4 3.4 0 0 1 4.8 0z'/%3E%3Cpath d='M24.77 7.37a7.4 7.4 0 0 1 10.46 0l-1.69 1.7a5 5 0 0 0-7.08 0z'/%3E%3Cpath d='M21.94 4.54a11.4 11.4 0 0 1 16.12 0l-1.7 1.7a9 9 0 0 0-12.72 0z'/%3E%3Crect x='43.5' y='1.5' width='24' height='10' rx='3' fill='none' stroke='%23111' stroke-opacity='.4'/%3E%3Crect x='45.5' y='3.5' width='15.5' height='6' rx='1.5'/%3E%3Cpath d='M69.3 4.7v3.6a1.9 1.9 0 0 0 0-3.6z' fill-opacity='.45'/%3E%3C/svg%3E")}
 /* the home indicator, over whatever is at the bottom */
-.up::after{content:"";position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111;z-index:3}
-.up.tb::after{background:#fff}
+.uph::after{content:"";position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111;z-index:3}
+.uph.tb::after{background:#fff}
 .up-body{flex:1;min-height:0;overflow:hidden;padding:4px 20px 24px;display:flex;flex-direction:column;gap:14px}
 
 /* tab bar: the deck's navy, the yellow for where you are */
@@ -528,12 +519,12 @@
 .up-map .up-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffc107;box-shadow:0 0 0 2px #111}
 .up-sheet{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
 .up-sheet .up-btn{margin-top:14px}
-.up.map .up-sb{background:linear-gradient(#eeede8 60%,rgba(238,237,232,0))}
+.uph.map .up-sb{background:linear-gradient(#eeede8 60%,rgba(238,237,232,0))}
 
 /* the foreman console in its iPhone: the console's own pieces (above), a status area over its
    header, and its bar over the home-indicator area */
-.up .uf-head{border-top:0}
-.up .uf-body{overflow:hidden}
-.up .uf-nav{height:86px;padding-top:9px}
-.up .uf-tabs button,.up .uf-pair button,.up .uf-h .new,.up .uf-more button,.up .uf-big,.up .uf-ok,.up .uf-no{cursor:default}
-.up.uf-sbw .up-sb{background:#fff;margin-bottom:0;height:54px}
+.uph .uf-head{border-top:0}
+.uph[inert] .uf-body{overflow:hidden}
+.uph .uf-nav{height:86px;padding-top:9px}
+.uph[inert] .uf-tabs button,.uph[inert] .uf-pair button,.uph[inert] .uf-h .new,.uph[inert] .uf-more button,.uph[inert] .uf-big,.uph[inert] .uf-ok,.uph[inert] .uf-no{cursor:default}
+.uph.uf-sbw .up-sb{background:#fff;margin-bottom:0;height:54px}

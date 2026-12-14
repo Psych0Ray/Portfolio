@@ -20,7 +20,10 @@
       payAll: 'Process All Pending Payments', areasH: 'Work Areas', newTask: '+ New Task',
       assigned: function (n) { return n + ' workers assigned'; }, ongoing: 'ongoing', waitChip: 'pending',
       view: 'View Details', assign: 'Assign Workers', need: 'Need more workers?', request: 'Request Workers from Naka',
-      nav: ['Dashboard', 'Schedule', 'Workers'] },
+      nav: ['Dashboard', 'Schedule', 'Workers'],
+      w: { kick: 'Today’s work', state: 'Assigned', day: 'Day 4 of 7', report: 'Report', wage: 'Wage', per: '/day',
+        details: 'View job details', route: 'View route', arrive: 'Mark arrival', disp: 'Dispatch: in transit', eta: 'ETA',
+        naka: 'Nearby naka', map: 'View map', stats: ['Workers', 'Jobs open', 'Avg wage'], tabs: ['Home', 'Map', 'Alerts', 'Profile'] } },
     hi: { title: 'फोरमैन कंसोल', sub: 'साइट प्रबंधन', sync: 'सिंक किया 2 min ago',
       present: 'उपस्थित', pending: 'बकाया', absent: 'अनुपस्थित', tabs: ['उपस्थिति', 'कार्य सौंपें', 'भुगतान'],
       markH: 'उपस्थिति दर्ज करें', ok: 'उपस्थित', no: 'अनुपस्थित चिन्हित', yes: 'उपस्थित करें', nah: 'अनुपस्थित करें',
@@ -29,8 +32,37 @@
       payAll: 'सभी बकाया भुगतान करें', areasH: 'कार्य क्षेत्र', newTask: '+ नया कार्य',
       assigned: function (n) { return n + ' मज़दूर नियुक्त'; }, ongoing: 'चल रहा है', waitChip: 'बकाया',
       view: 'विवरण देखें', assign: 'मज़दूर सौंपें', need: 'और मज़दूर चाहिए?', request: 'नाके से मज़दूर मंगाएं',
-      nav: ['डैशबोर्ड', 'शेड्यूल', 'मज़दूर'] }
+      nav: ['डैशबोर्ड', 'शेड्यूल', 'मज़दूर'],
+      w: { kick: 'आज का काम', state: 'सौंपा गया', day: 'दिन 4 / 7', report: 'रिपोर्ट', wage: 'मज़दूरी', per: '/दिन',
+        details: 'काम का विवरण देखें', route: 'रास्ता देखें', arrive: 'पहुँच दर्ज करें', disp: 'गाड़ी: रास्ते में', eta: 'पहुँच',
+        naka: 'पास का नाका', map: 'नक्शा देखें', stats: ['मज़दूर', 'खुले काम', 'औसत मज़दूरी'], tabs: ['होम', 'नक्शा', 'सूचनाएँ', 'प्रोफ़ाइल'] } }
   };
+
+  /* the iPhone status bar, the same one the full case study's screens carry (styles: .up-sb in uls.css) */
+  var SB = '<div class="up-sb" aria-hidden="true"><span>9:41</span><i></i><span class="r"></span></div>';
+  function ic(name, size) { return '<i data-lucide="' + name + '" class="i' + size + '"></i>'; }
+
+  /* worker app, home screen: the same markup as the full case study's "Today" screen, in either language */
+  var wroot = document.getElementById('uw');
+  function worker() {
+    if (!wroot) return;
+    var w = T[lang].w;
+    wroot.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
+    wroot.innerHTML = SB +
+      '<div class="up-body"><div class="up-hd"><div><p class="up-k">' + w.kick + '</p><h4 class="up-t">Ramesh Kumar</h4></div><span class="up-av">RK</span></div>' +
+      '<div class="up-card"><div class="up-row"><span class="up-st g">' + w.state + '</span><span class="up-k">' + w.day + '</span></div>' +
+        '<h5 class="up-site">Sunrise Apartments</h5><p class="up-s">Andheri East, Mumbai</p>' +
+        '<div class="up-tiles"><div><span class="k">' + ic('clock', 14) + w.report + '</span><b>7:00 AM</b></div>' +
+          '<div><span class="k">' + ic('indian-rupee', 14) + w.wage + '</span><b>' + rs(750) + ' <small>' + w.per + '</small></b></div></div>' +
+        '<div class="up-li">' + w.details + ic('chevron-right', 18) + '</div><div class="up-li">' + w.route + ic('navigation', 18) + '</div>' +
+        '<div class="up-btn y">' + ic('map-pin', 20) + w.arrive + '</div></div>' +
+      '<div class="up-card up-line"><span class="up-tile">' + ic('truck', 22) + '</span><div><b>' + w.disp + '</b><small>' + w.eta + ' 7:00 AM &middot; MH-02-AB-4521</small></div>' + ic('chevron-right', 18) + '</div>' +
+      '<div class="up-card"><div class="up-row"><span class="up-h">' + w.naka + '</span><span class="up-link">' + w.map + '</span></div>' +
+        '<div class="up-stats"><div><b>47</b><small>' + w.stats[0] + '</small></div><div><b>12</b><small>' + w.stats[1] + '</small></div><div><b class="y">' + rs(680) + '</b><small>' + w.stats[2] + '</small></div></div></div></div>' +
+      '<nav class="up-tab"><span class="on">' + ic('house', 24) + w.tabs[0] + '</span><span>' + ic('map-pin', 24) + w.tabs[1] + '</span>' +
+        '<span><b class="bd">2</b>' + ic('bell', 24) + w.tabs[2] + '</span><span>' + ic('user', 24) + w.tabs[3] + '</span></nav>';
+    if (window.LUCIDE) window.LUCIDE(wroot, 1.9);
+  }
 
   var crew = [
     { n: 'Ramesh Kumar', job: 'Mason', wage: 750, s: 'present', at: '07:30 AM', img: 'av-ramesh.jpg' },
@@ -116,7 +148,7 @@
     var t = T[lang], c = counts();
     var icons = [['f-attend-on.svg', 'f-attend-off.svg'], ['f-assign-on.svg', 'f-assign.svg'], ['f-pay-on.svg', 'f-pay.svg']];
     root.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
-    root.innerHTML =
+    root.innerHTML = SB +
       '<div class="uf-head"><div class="uf-row"><div><div class="uf-title">' + t.title + '</div><div class="uf-sub">' + t.sub + '</div></div>' +
         '<div class="uf-tools"><span class="rf">' + img('f-refresh.svg', 17.5) + '</span><span class="me">FK</span></div></div>' +
         '<div class="uf-site">' + img('f-pin.svg', 17.5) + '<div class="t">Residential Complex - Phase 2<small>Andheri West, Mumbai</small></div>' + img('f-down.svg', 17.5) + '</div>' +
@@ -157,12 +189,13 @@
       if (b.hasAttribute('data-tab') && f) f.focus();
     });
     render();
+    worker();
 
     [].forEach.call(document.querySelectorAll('.u-lang button'), function (b, i, all) {
       b.addEventListener('click', function () {
         lang = b.getAttribute('data-lang');
         [].forEach.call(all, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        var keep = body().scrollTop; render(); body().scrollTop = keep;
+        var keep = body().scrollTop; render(); body().scrollTop = keep; worker();
       });
     });
   }
