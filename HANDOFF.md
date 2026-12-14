@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-07
+Last updated: 2026-12-15
 
 ## Project
 
@@ -1447,6 +1447,8 @@ Last updated: 2026-12-07
     - **Pages:** the trailer gets a new section before the outcome, "When someone gets it wrong, there is a way back.", a MacBook slideshow of Reassign / Unsend / False alarm. The full case study gets `#recovery` ("When it goes wrong", "Every mistake has a way back.") after The new dashboard: three features, each with a Why line; Unsend is a two-screen slideshow (Sender / Everyone else). Index row added in `INDEX` (`build_work.py`). Escalation and tickets alt texts and tab captions updated.
 
 151. **A profile of the user for other Claude chats, written outside the repo (2026-12-07).** No site change. The user asked for a write-up of their work and personality to give Claude, to help answer questions like "what kind of designer are you". Saved at `D:\Submissions\CV\About Rutujeet - context for Claude.md` (kept out of the repo, which deploys publicly). Built from the resume, the site copy, the cover letters in that folder, this file and saved memory. It lists open points to confirm: ULS "System" vs "Services", and details of the older projects (DriveBuddy, Maison ;TJRS, Netflix community section).
+
+152. **ULS: three scheme facts under "the schemes don't reach them" (2026-12-15).** The user asked for a few government-scheme facts on the site as tidbits, before an ACKO interview. Both ULS pages (`tools/trailers/uls.html`, `tools/full/uls.html`, rebuilt with `ONLY=uls py tools/build_work.py`; plain `python` lacks Pillow, use `py`) gain a `dl.t-rows.u-schemes` under the 30 cr+ / 60% / 90% facts, headed "Scheme / Why it misses the naka": construction workers' welfare boards (BOCW: 1% cess, 90 days of proof needed, CAG found the central board left 66-76% of its cess unspent), PMSBY (Rs 2 lakh accident cover for Rs 20 a year), and the Code on Social Security 2020 (in force Nov 2025, platforms pay 1-2% of turnover; a naka worker has no platform). The full page links a source on each row (CAG report, DFS PMSBY page, Business Standard). Checked at 1440 and 390: no overflow, no errors.
 
 ## In progress / not yet confirmed
 
