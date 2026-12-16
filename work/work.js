@@ -692,6 +692,11 @@
     var im = a.querySelector('img');
     host(a, function () { openPic(a.getAttribute('href'), im ? im.alt : ''); }, true);
   });
+  /* the swim lane, drawn in code: it opens as it is, as large as the screen allows */
+  [].forEach.call(deck.querySelectorAll('.cs-lanes'), function (f) {
+    var v = f.querySelector('.cs-lanes-view');
+    host(f, function () { openLive(v, true); }, true);
+  });
   /* the working UIs; a screen marked data-still is a picture drawn in code, so a tap anywhere
      on it opens it, like a screenshot, and the viewer does not invite clicking around */
   [].forEach.call(deck.querySelectorAll('.stage[data-w]'), function (st) {

@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 ## Project
 
@@ -1462,7 +1462,16 @@ Last updated: 2026-12-15
 
 156. **ULS: dashboard fixed, trailer phones match the full page, worker app switches to Hindi (2026-12-15).** The user: the trailer's contractor dashboard looked broken, the worker phone did not turn Hindi with the toggle, and the status bars looked wonky. Causes: the dashboard's KPI trend uses `.ud-kpi .up`, and item 155's phone root class `.up` (402x874, flex) hijacked it, so the phone root is now `.uph` everywhere (`work/ui/uls.css`, `tools/full/uls.html`). The trailer's worker app was static English markup with the old deck status bar (`uw-status`, "78%"), and the foreman console had a blank 50px spacer (`.iph #uf::before`) instead of a status bar. Now both trailer phones use the full page's shell (`.u-ui.uph.tb`, `data-w="402"`, `.up-sb` status bar): `#uw` is rendered by `worker()` in `work/ui/uls.js` from `T.en.w` / `T.hi.w` (names and places stay English, as in the console), `#uf` gets the same `SB` bar, and the toggle (now labelled "Language") re-renders both. The full page's static-screen overrides (`overflow:hidden`, `cursor:default`) only apply to `.uph[inert]`, so the live console still scrolls. The old `.iph .u-phone` / `.iph .uw-status` overrides are gone (no page uses them). Checked at 1440 and 390, English and Hindi, marking Prakash present: no errors, no overflow.
 
+157. **Green Lane: "Topic 17" dropped; ICCC swim lane rebuilt in code (2026-12-16).** The user: "why have u put topic 17 in green lane", and the ICCC swim lane (a slide crop, overlapping labels, an empty box, diagonal lines everywhere) was broken: rebuild it in code, enhanced, in the site's language.
+    - **Green Lane full page:** the brief's label is now just "The brief" (`tools/full/green-lane.html`). Don't mention the college topic number anywhere.
+    - **ICCC swim lane:** `tools/iccc_swimlane.py` draws it as inline SVG (1232x1012 viewBox) and writes it between `<!-- swimlane -->` markers in `tools/full/iccc-surveillance.html`; run it, then `py tools/build_work.py` (the `py` launcher has Pillow; plain `python` does not). Seven role columns, time running down, orthogonal lines with rounded corners. Deck tokens: DM Sans, role names in the accent, alternate lanes faintly tinted, routine path grey, critical-incident path and its boxes purple, decisions as outlined pills, the trigger as a dark box. The six breakdowns are red dashed handoffs with numbered red circles, matching the `cs-marks` list under it. Labels rewritten short to fit (same steps as the deck). One change of form: the deck's long line from "Confirms task completion" back to "Operator pings device" is now the operator pinging the device again, then confirm, close ticket, update master sheet.
+    - **Layout:** a key above (routine / critical / breaks down), the diagram in a bordered box; below 1000px it scrolls sideways (drag, fade at the edge, `data-drag` from `work/full.js`). A click opens it full screen through the lightbox's live mode (new `.cs-lanes` block in `work/work.js`). CSS: `.cs-lanes*` in the WRITTEN CASE STUDY block of `work/work.css`. At 1440 it shows whole at ~0.88 scale (text ~12.3px).
+    - **Removed:** `work/full/iccc-surveillance/swimlane*.webp` (7 files) and its `img_sizes.json` entry. The downloadable PDF part still has the old slide.
+    - Verified at 1440 and 390: every label fits its box, no page overflow, the lightbox opens and puts the diagram back on close, no console errors.
+
 ## In progress / not yet confirmed
+
+- **Item 157 (ICCC swim lane in code) needs the user's eye on the live site.** Likely asks: label wording, colours of the two paths, whether phones need a different layout than sideways scrolling.
 
 - **Item 150 (zoom everywhere; ICCC reassign / unsend / false alarm) needs the user's eye on the live site.** Likely asks: wording of the new sections, whether the corner zoom badge should show without hover, and whether the trailer section is too long for a trailer.
 
