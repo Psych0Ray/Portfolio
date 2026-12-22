@@ -574,3 +574,6 @@
   text-transform:uppercase;color:#fcd824;position:relative;z-index:1}
 .u-bp-line::before,.u-bp-line::after{content:"";flex:1;border-top:1.5px dashed rgba(252,216,36,.5)}
 .u-bp-line::before{flex:0 0 150px}
+/* the worker app in Hindi (the full page's toggle, the trailer's #uw): Devanagari joins its
+   letters, so the small labels lose their tracking, and grow a little to stay legible */
+.u-ui:lang(hi) :is(.up-k,.up-tiles .k,.up-stats small,.up-lab,.up-pay small){letter-spacing:0;font-size:12.5px}
