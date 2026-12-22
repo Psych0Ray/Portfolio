@@ -692,9 +692,9 @@
     var im = a.querySelector('img');
     host(a, function () { openPic(a.getAttribute('href'), im ? im.alt : ''); }, true);
   });
-  /* the swim lane, drawn in code: it opens as it is, as large as the screen allows */
-  [].forEach.call(deck.querySelectorAll('.cs-lanes'), function (f) {
-    var v = f.querySelector('.cs-lanes-view');
+  /* diagrams drawn in code: they open as they are, as large as the screen allows */
+  [].forEach.call(deck.querySelectorAll('.cs-dgm'), function (f) {
+    var v = f.querySelector('.cs-dgm-view');
     host(f, function () { openLive(v, true); }, true);
   });
   /* the working UIs; a screen marked data-still is a picture drawn in code, so a tap anywhere

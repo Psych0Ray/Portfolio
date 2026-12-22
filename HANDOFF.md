@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-16
+Last updated: 2026-12-22
 
 ## Project
 
@@ -1469,8 +1469,20 @@ Last updated: 2026-12-16
     - **Removed:** `work/full/iccc-surveillance/swimlane*.webp` (7 files) and its `img_sizes.json` entry. The downloadable PDF part still has the old slide.
     - Verified at 1440 and 390: every label fits its box, no page overflow, the lightbox opens and puts the diagram back on close, no console errors.
 
+158. **ULS: the five research models and diagrams rebuilt in code (2026-12-22).** The user: "the ULS models and diagrams, could you just recreate them natively like the swim lane in ICCC".
+    - **`tools/uls_diagrams.py`** draws all five and writes each between `<!-- uls:NAME -->` / `<!-- /uls:NAME -->` markers in `tools/full/uls.html` and `tools/trailers/uls.html` (the trailer has valueflow and blueprint). Run it, then `py tools/build_work.py`. ULS deck look throughout: #151515 ground, Satoshi, #1e1e1e cards on #303030, yellow #fcd824, breakdowns in red #ff6b5b. Wording is the deck's, typos and capitals tidied.
+      - **ecosystem** (SVG 1040 square, shown at most 880px wide): five solid rings mixing the yellow into the ground, ring names as pills at the top, each label at the angle the deck's model puts it.
+      - **empathy** (HTML, no scroller or zoom): the contractor across the top, the worker across the bottom, foremen and NGOs/municipalities/policy either side of a yellow "Empathy square" disc; each card has its role, its relation, and concerns / constraints / intent. Stacks on a phone (disc hidden).
+      - **valueflow** (SVG 1200x1090): welfare ecosystem and naka affiliation network as dashed regions, orthogonal routed lines by type, red breakdown notes; the key (transmission, interaction, attribution, affiliation, red notes) is HTML above it. The trailer's `.u-vf` narrowing is gone (CSS removed), the diagram is full width there too.
+      - **blueprint** (HTML grid, 150px + 8x204px, scrolls sideways): stages, time, evidence, touchpoints, worker actions (yellow-edged, arrows between), coordinator frontstage, contractor backstage, support systems, with the three lines as dashed labelled rows and a yellow connector per column.
+      - **trust** (SVG 1200x500): the curve, the expected level dashed, the TRACE area above it, the breakdown point in red.
+    - **Shared wrapper renamed** from the ICCC-only `cs-lanes*` to `cs-dgm*` (work.css, work.js, ICCC source): `figure.cs-dgm` > optional `ul.cs-dgm-key` (swatch classes `k-dash`, `k-dot`, `k-region`, `k-note`, colour in `--k`) > `div.cs-dgm-view[data-drag]` (an SVG's min width in `--mw`) > figcaption. A tap opens it in the lightbox's live mode. ULS-only styles (`.u-emp`, `.u-bp`, the dark view) are in `work/ui/uls.css`, unscoped so the full-screen viewer keeps them.
+    - **Removed:** the five slide crops (`ecosystem`, `empathy`, `valueflow`, `blueprint`, `trust-curve` and their size variants, 34 files) and their `img_sizes.json` entries. Downloadable PDF parts still have the slides.
+    - Verified at 1440 and 390 on both ULS pages and ICCC: no overlaps or clipped labels after two rounds of fixes, no page overflow, every diagram opens full screen and goes back, no console errors.
+
 ## In progress / not yet confirmed
 
+- **Item 158 (ULS diagrams in code) needs the user's eye on the live site.** Likely asks: label wording, the ecosystem's ring colours, whether the blueprint should fit without scrolling.
 - **Item 157 (ICCC swim lane in code) needs the user's eye on the live site.** Likely asks: label wording, colours of the two paths, whether phones need a different layout than sideways scrolling.
 
 - **Item 150 (zoom everywhere; ICCC reassign / unsend / false alarm) needs the user's eye on the live site.** Likely asks: wording of the new sections, whether the corner zoom badge should show without hover, and whether the trailer section is too long for a trailer.

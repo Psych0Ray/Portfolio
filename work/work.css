@@ -456,22 +456,26 @@ body:has(.stage:hover,.vp-bar:hover,.vp-ch:hover) .cursor{visibility:hidden}
 @media (hover:none){.zm{opacity:1;transform:none;width:36px;height:36px}}
 @media (max-width:900px){.lb-bar{padding:10px 10px 10px 16px}.lb-hint{font-size:13px}.lb-view{padding:0 10px 10px}}
 
-/* the swim lane, drawn in code (tools/iccc_swimlane.py): a key, then the diagram at a readable
-   size; narrower than that, it scrolls sideways. A tap opens it full screen (work.js). */
-.cs-lanes{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch}
-.cs-lanes-key{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:16px;font-size:14px;color:var(--d-dim)}
-.cs-lanes-key li{display:inline-flex;align-items:center;gap:10px}
-.cs-lanes-key li::before{content:"";width:28px;border-top:2px solid #8a87a0}
-.cs-lanes-key .k-e::before{border-top-color:var(--d-accent)}
-.cs-lanes-key .k-x::before{border-top:2px dashed #c93b3b}
-.cs-lanes-view{min-width:0;overflow-x:auto;overscroll-behavior-x:contain;background:var(--d-bg,#fff);border:1px solid var(--d-line,#e4e1f0);
+/* diagrams drawn in code (tools/iccc_swimlane.py, tools/uls_diagrams.py): a key, then the
+   diagram at a readable size; narrower than its --mw, it scrolls sideways. A tap opens it full
+   screen (work.js). Key swatches: k-solid / k-dash / k-dot lines and a k-region box, in --k. */
+.cs-dgm{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch}
+.cs-dgm-key{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:16px;font-size:14px;color:var(--d-dim)}
+.cs-dgm-key li{display:inline-flex;align-items:center;gap:10px}
+.cs-dgm-key li::before{content:"";width:28px;border-top:2px solid var(--k,#8a87a0)}
+.cs-dgm-key .k-dash::before{border-top-style:dashed}
+.cs-dgm-key .k-dot::before{border-top-style:dotted}
+.cs-dgm-key .k-note{color:var(--k-red,#ff6b5b)}
+.cs-dgm-key .k-note::before{display:none}
+.cs-dgm-key .k-region::before{width:22px;height:14px;border:1.5px dashed var(--k);border-radius:5px}
+.cs-dgm-view{min-width:0;overflow-x:auto;overscroll-behavior-x:contain;background:var(--d-bg,#fff);border:1px solid var(--d-line,#e4e1f0);
   border-radius:var(--d-r,16px);scrollbar-width:thin;scrollbar-color:var(--d-line) transparent}
-.cs-lanes-view .sl{display:block;width:100%;height:auto;min-width:1000px}
-.cs-lanes-view[data-drag]:not(.at-end){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
-.cs-lanes-view.dragging{cursor:grabbing}
-.cs-lanes figcaption{justify-self:end;display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--d-soft)}
-.cs-lanes figcaption .ic{width:12px;height:12px;stroke-width:2.4}
-.lb-live > .cs-lanes-view{max-width:none;margin:0 auto}
+.cs-dgm-view > svg{display:block;width:100%;height:auto;min-width:var(--mw,1000px)}
+.cs-dgm-view[data-drag]:not(.at-end){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+.cs-dgm-view.dragging{cursor:grabbing}
+.cs-dgm figcaption{justify-self:end;display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--d-soft)}
+.cs-dgm figcaption .ic{width:12px;height:12px;stroke-width:2.4}
+.lb-live > .cs-dgm-view{max-width:none;margin:0 auto}
 /* the numbered breakdowns under the swim lane, numbered as the diagram marks them */
 .cs-marks{list-style:none;counter-reset:m;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--gut);margin-top:24px}
 .cs-marks li{counter-increment:m;display:flex;gap:12px;font-size:15px;line-height:1.5;color:var(--d-dim)}

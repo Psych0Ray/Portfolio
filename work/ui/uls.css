@@ -301,7 +301,7 @@
   font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#d6d6d6}
 .p-uls .cs-label::before{display:none}
 /* the value flow on the trailer sits on the text column, so the near-square map stays inside one screen */
-@media (min-width:901px){.p-uls .t-sec > .u-vf{grid-column:4 / span 7}}
+
 /* the page's scrollbar and cursor in the deck's colours (hooks in lab.css) */
 :root{--sb-thumb:#fcd824;--sb-track:#151515;--sb-hover:#fff;--cur:#fcd824;--cur-edge:#151515;--cur-tag:#fcd824;--cur-tag-fg:#151515}
 
@@ -528,3 +528,49 @@
 .uph .uf-nav{height:86px;padding-top:9px}
 .uph[inert] .uf-tabs button,.uph[inert] .uf-pair button,.uph[inert] .uf-h .new,.uph[inert] .uf-more button,.uph[inert] .uf-big,.uph[inert] .uf-ok,.uph[inert] .uf-no{cursor:default}
 .uph.uf-sbw .up-sb{background:#fff;margin-bottom:0;height:54px}
+
+/* ── the research models and diagrams, drawn in code (tools/uls_diagrams.py) ──────────────────
+   Not scoped under .p-uls: the full-screen viewer lifts them out of the page. */
+.cs-dgm-view{--d-bg:#151515;--d-line:#303030}
+.u-eco .cs-dgm-view{width:min(100%,880px);justify-self:center;border:0;background:#151515}
+/* the empathy square: the contractor above, the worker below, the foreman and the state either side */
+.u-emp{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);grid-template-areas:"top top top" "left mid right" "bot bot bot";
+  gap:18px;align-items:center;font-family:'Satoshi',system-ui,sans-serif}
+.u-emp-top{grid-area:top}.u-emp-left{grid-area:left}.u-emp-right{grid-area:right}.u-emp-bot{grid-area:bot}
+.u-emp-mid{grid-area:mid}.u-emp-mid svg{display:block;width:100%;height:auto}
+.u-emp-c{align-self:stretch;padding:22px 24px 24px;border-radius:14px;background:#1e1e1e;border:1px solid #303030}
+.u-emp-top,.u-emp-bot{border-color:rgba(252,216,36,.45)}
+.u-emp-role{font-size:13px;font-weight:500;color:#fcd824}
+.u-emp-name{margin-top:4px;font-size:clamp(21px,1.9vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:#fff}
+.u-emp-rel{margin-top:6px;font-size:15px;color:#8a8a8a}
+.u-emp dl{display:grid;gap:16px 24px;margin-top:18px}
+.u-emp-top dl,.u-emp-bot dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.u-emp dt{padding-bottom:7px;margin-bottom:9px;border-bottom:1px solid #303030;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#fff}
+.u-emp ul{list-style:none}
+.u-emp li{position:relative;padding-left:14px;font-size:15px;line-height:1.5;color:#bdbdbd}
+.u-emp li + li{margin-top:3px}
+.u-emp li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#fcd824}
+@media (max-width:900px){
+  .u-emp{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "bot" "left" "right";gap:12px}
+  .u-emp-mid{display:none}
+  .u-emp-top dl,.u-emp-bot dl{grid-template-columns:minmax(0,1fr)}
+}
+/* the service blueprint: stages across, the worker's actions in the middle, the lines between
+   what the worker sees and what runs behind */
+.u-bp{display:grid;grid-template-columns:150px repeat(8,204px);gap:10px 14px;width:max-content;padding:20px;
+  font-family:'Satoshi',system-ui,sans-serif}
+.u-bp p{margin:0}
+.u-bp-h{grid-column:1;display:flex;align-items:center;padding:12px 14px;border-radius:10px;background:#1e1e1e;border:1px solid #303030;
+  font-size:15px;font-weight:700;line-height:1.25;color:#fcd824}
+.u-bp-stage{display:grid;place-items:center;padding:14px;border-radius:10px;background:#fcd824;color:#151515;font-size:15px;font-weight:700;text-align:center}
+.u-bp-c{position:relative;z-index:1;padding:12px 14px;border-radius:10px;background:#1e1e1e;border:1px solid #303030;
+  font-size:14px;line-height:1.45;color:#bdbdbd}
+.u-bp-time{align-self:center;background:none;border:0;padding:4px 14px;color:#fff;font-weight:500}
+.u-bp-wk{border-color:rgba(252,216,36,.55);color:#fff}
+.u-bp-arr::after{content:"";position:absolute;right:-13px;top:50%;width:12px;height:0;border-top:1.5px solid #fcd824}
+.u-bp-arr::before{content:"";position:absolute;right:-14px;top:calc(50% - 4px);border:4px solid transparent;border-left:6px solid #fcd824;border-right:0}
+.u-bp-v{z-index:0;justify-self:center;width:0;border-left:1.5px solid rgba(252,216,36,.4)}
+.u-bp-line{grid-column:1 / -1;display:flex;align-items:center;gap:16px;padding:6px 0;font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:#fcd824;position:relative;z-index:1}
+.u-bp-line::before,.u-bp-line::after{content:"";flex:1;border-top:1.5px dashed rgba(252,216,36,.5)}
+.u-bp-line::before{flex:0 0 150px}
