@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 ## Project
 
@@ -1479,6 +1479,8 @@ Last updated: 2026-12-22
     - **Shared wrapper renamed** from the ICCC-only `cs-lanes*` to `cs-dgm*` (work.css, work.js, ICCC source): `figure.cs-dgm` > optional `ul.cs-dgm-key` (swatch classes `k-dash`, `k-dot`, `k-region`, `k-note`, colour in `--k`) > `div.cs-dgm-view[data-drag]` (an SVG's min width in `--mw`) > figcaption. A tap opens it in the lightbox's live mode. ULS-only styles (`.u-emp`, `.u-bp`, the dark view) are in `work/ui/uls.css`, unscoped so the full-screen viewer keeps them.
     - **Removed:** the five slide crops (`ecosystem`, `empathy`, `valueflow`, `blueprint`, `trust-curve` and their size variants, 34 files) and their `img_sizes.json` entries. Downloadable PDF parts still have the slides.
     - Verified at 1440 and 390 on both ULS pages and ICCC: no overlaps or clipped labels after two rounds of fixes, no page overflow, every diagram opens full screen and goes back, no console errors.
+
+159. **ULS: the worker selection screenshot no longer shows the next slide (2026-12-23).** The user: "sumn getting clipped" (a screenshot of `work/full/uls/d-select.webp` on the full page). The crop had caught the top of the next deck slide (two dark panels and a white curve) along its bottom edge. Cut at the dark gap under the frame (row 1312) and padded with the ground (#151515) to 2405x1380; width/height updated in `tools/full/uls.html`; the build regenerated its srcset copies. Checked the other five dashboard crops' edges: clean (`d-profile` opens with the deck's photo and mini-dashboard tiles on purpose).
 
 ## In progress / not yet confirmed
 
